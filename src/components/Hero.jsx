@@ -7,10 +7,10 @@ const Hero = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   const roles = [
-    "Full Stack Developer",
-    "AI/ML Learner",
-    "Frontend Engineer",
-    "Backend Developer",
+    "AI/ML Full-Stack Engineer",
+    "Microservices Developer",
+    "Python & Java Engineer",
+    "React & Node.js Developer",
     "Problem Solver"
   ];
 
@@ -118,8 +118,7 @@ const Hero = () => {
               Open to Work ✦
             </div>
             <p className="text-base sm:text-lg text-brutal-black dark:text-dark-text leading-relaxed font-grotesk max-w-xl mb-4 pr-0 sm:pr-20">
-              Passionate about creating exceptional digital experiences with cutting-edge technologies.
-              I specialize in building scalable, user-centric applications that bridge innovation and functionality.
+              AI/ML-driven Full-Stack Software Engineer building production-grade machine learning systems, RESTful microservices, and scalable cloud-native applications.
             </p>
             <div className="flex items-center gap-2 text-brutal-black dark:text-dark-text font-mono text-sm">
               <MapPin size={16} className="text-brutal-pink flex-shrink-0" />
@@ -148,7 +147,7 @@ const Hero = () => {
           {/* ===== TILE 8: CTA Buttons (medium — spans 2+ cols on larger) ===== */}
           <div className="sm:col-span-2 lg:col-span-2 bg-cream-dark dark:bg-dark-surface border-3 border-brutal-black dark:border-dark-border rounded-md shadow-brutal dark:shadow-brutal-dark p-5 sm:p-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <a
-              href="/Ref resume 7.pdf"
+              href="/Ref Resume 11.pdf"
               download
               className="btn-brutal flex items-center gap-3 px-6 sm:px-8 py-3 sm:py-4 font-grotesk font-bold text-base w-full sm:w-auto justify-center"
             >

@@ -23,147 +23,163 @@ const Projects = () => {
   const projects = [
     {
       id: 1,
-      title: "Web-Crawler",
+      title: "AI-Powered Behavioral Anomaly Detection Service — SOC",
       description:
-        "Built a custom web crawler to intelligently extract content and metadata from websites for efficient data indexing and search.",
-      image: "https://i.postimg.cc/wxmfSvwh/web-crawler.png",
-      technologies: ["React", "Node.js", "MongoDB", "Express"],
-      category: "full-stack",
-      githubUrl: "https://github.com/Vishwa5395/Web-Crawler",
+        "Engineered SOC, an enterprise-grade behavioral anomaly detection platform combining unsupervised Autoencoder & Isolation Forest baselining, Haversine geo-velocity tracking, Kafka-partitioned streaming, NetworkX temporal threat-graph modeling (PageRank), and automated Kolmogorov–Smirnov drift recalibration — achieving 98.4% precision, 97.2% recall, and 0.991 AUC-ROC on a real-time React SOC dashboard.",
+      image: "https://i.postimg.cc/7YXNbHyR/Language-detection.png",
+      technologies: [
+        "Python",
+        "Scikit-Learn",
+        "SciPy",
+        "NetworkX",
+        "Kafka Streaming",
+        "React.js",
+        "Autoencoders",
+        "Isolation Forest"
+      ],
+      category: "machine-learning",
+      githubUrl: "https://github.com/Vishwa5395",
       liveUrl: null,
       status: "completed",
-      date: "15-01-2025",
+      featured: true,
+      date: "2025",
     },
     {
       id: 2,
-      title: "Compression Toolkit",
+      title: "SwiftMediLink (Smart India Hackathon)",
       description:
-        "Built a web-based Compression Toolkit to visualize and apply popular data compression algorithms like Huffman and Run-Length in real-time.",
-      image: "https://i.postimg.cc/pTGmCRFr/compressio-toolkit.png",
-      technologies: ["HTML", "JavaScript", "CSS", "Compression algorithms"],
-      category: "backend",
-      githubUrl: "https://github.com/Vishwa5395/Compression-toolkit",
-      liveUrl: "https://compression-toolkit.vercel.app/",
+        "Co-built a centralized FHIR-compliant medical database improving reliability and availability of patient/doctor records at scale. Designed and optimized backend REST services and API architecture as part of a cross-functional hackathon team.",
+      image: "https://i.postimg.cc/6pdnRMdP/faculty-ranker.png",
+      technologies: [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "FHIR Standard"
+      ],
+      category: "full-stack",
+      githubUrl: "https://github.com/hmm183/SIH",
+      liveUrl: "https://swiftmedilink.vercel.app",
       status: "completed",
-      date: "06-05-2025",
+      featured: true,
+      date: "2024",
     },
     {
       id: 3,
+      title: "Free Active OTP Sender System (AuthForge)",
+      description:
+        "Built a secure Spring Boot microservice for One-Time Password (OTP) generation and authentication, with scalable REST APIs handling high-frequency concurrent requests at low latency.",
+      image: "https://i.postimg.cc/pTGmCRFr/compressio-toolkit.png",
+      technologies: [
+        "Java",
+        "Spring Boot",
+        "REST APIs",
+        "Jakarta Mail",
+        "Oracle Cloud (OCI)"
+      ],
+      category: "backend",
+      githubUrl: "https://github.com/Vishwa5395/AuthForge",
+      liveUrl: "http://68.233.102.138:8080",
+      status: "completed",
+      featured: false,
+      date: "2025",
+    },
+    {
+      id: 4,
       title: "Weather Prediction Model",
       description:
-        "A Flask-based weather prediction app that uses machine learning and rolling statistics to forecast future average temperatures for selected cities.",
+        "Developed and deployed an ML regression model trained on NASA open-source regional climate data for India using a Ridge-regression approach.",
       image: "https://i.postimg.cc/3wLxmhrr/weather-prediction.png",
-      technologies: ["Python", "Flask", "scikit-learn", "Ridge Regression"],
+      technologies: ["Python", "Flask", "Scikit-Learn", "Ridge Regression"],
       category: "machine-learning",
       githubUrl: "https://github.com/Vishwa5395/weather_deploy",
       liveUrl: null,
       status: "completed",
-      date: "10-06-2025",
+      featured: false,
+      date: "2025",
     },
     {
-      id: 4,
+      id: 5,
+      title: "Hot ReloadEngine",
+      description:
+        "CLI tool built in GoLang for build and restart automation during local development, watching file changes and providing zero-latency reloads.",
+      image: "https://i.postimg.cc/pTGmCRFr/compressio-toolkit.png",
+      technologies: ["GoLang", "CLI", "Build Automation", "File Watcher"],
+      category: "backend",
+      githubUrl: "https://github.com/Vishwa5395",
+      liveUrl: null,
+      status: "completed",
+      featured: false,
+      date: "2025",
+    },
+    {
+      id: 6,
+      title: "Web Crawler",
+      description:
+        "React/Node/MongoDB site indexer built to extract content and metadata from web pages for fast search and data retrieval.",
+      image: "https://i.postimg.cc/wxmfSvwh/web-crawler.png",
+      technologies: ["React", "Node.js", "MongoDB", "Express.js"],
+      category: "full-stack",
+      githubUrl: "https://github.com/Vishwa5395/Web-Crawler",
+      liveUrl: null,
+      status: "completed",
+      featured: false,
+      date: "2025",
+    },
+    {
+      id: 7,
       title: "Faculty Ranker",
       description:
-        "Faculty Ranker is a secure college-exclusive platform where students can rate faculty, view rankings, and add new entries—with built-in authentication and moderation controls.",
+        "Faculty Ranker is a secure college-exclusive platform where students can rate faculty, view rankings, and add new entries with low-latency Regex matching.",
       image: "https://i.postimg.cc/6pdnRMdP/faculty-ranker.png",
       technologies: [
         "React",
         "Express.js",
         "Node.js",
         "MongoDB",
-        "JWT Authentication",
-        "OAuth",
+        "JWT Auth",
+        "Regex Matching"
       ],
       category: "full-stack",
       githubUrl: "https://github.com/Vishwa5395/faculty_ranker",
       liveUrl: "https://new-faculty-ranker.vercel.app",
       status: "completed",
-      date: "20-06-2025",
+      featured: false,
+      date: "2025",
     },
     {
-      id: 5,
-      title: "Portfolio Website",
+      id: 8,
+      title: "Compression Toolkit",
       description:
-        "Modern, responsive portfolio website with smooth animations, dark mode, and optimized performance.",
-      image: "https://i.postimg.cc/dQ6sxpFF/portfolio-website-logo.png",
-      technologies: ["React", "Tailwind CSS", "Lucide-React"],
+        "Built a web-based Compression Toolkit to visualize and apply popular data compression algorithms like Huffman and Run-Length encoding.",
+      image: "https://i.postimg.cc/pTGmCRFr/compressio-toolkit.png",
+      technologies: ["HTML", "JavaScript", "CSS", "Huffman Coding"],
       category: "frontend",
-      githubUrl: "https://github.com/Vishwa5395/portfolio",
-      liveUrl: "https://vishwanath.dev",
+      githubUrl: "https://github.com/Vishwa5395/Compression-toolkit",
+      liveUrl: "https://compression-toolkit.vercel.app/",
       status: "completed",
-      date: "23-06-2025",
+      featured: false,
+      date: "2025",
     },
     {
-      id: 6,
+      id: 9,
       title: "Language Detection",
       description:
-        "A multilingual language detection model that accurately identifies text language from 22 supported languages using NLP techniques.",
+        "Multilingual NLP language detection model classifying input text across 22 languages using TF-IDF vectorization and Naive-Bayes.",
       image: "https://i.postimg.cc/7YXNbHyR/Language-detection.png",
       technologies: [
         "Python",
-        "SciKit-Learn",
+        "Scikit-Learn",
         "Naive-Bayes",
-        "TF-IDF Vectorizer",
+        "TF-IDF Vectorizer"
       ],
       category: "machine-learning",
       githubUrl: "https://github.com/Vishwa5395/Language-Detection",
       liveUrl: null,
       status: "completed",
-      date: "12-12-2024",
-    },
-    {
-      id: 7,
-      title: "AuthForge OTP Microservice",
-      description:
-        "An enterprise-grade One-Time Password (OTP) microservice built to provide secure RESTful APIs for generating, distributing (via SMTP), and verifying 6-digit OTPs with thread-safe memory caching.",
-      image: "https://i.postimg.cc/pTGmCRFr/compressio-toolkit.png", // Kept same as unknown
-      technologies: [
-        "Java",
-        "Spring Boot",
-        "REST API",
-        "Oracle Cloud (OCI)",
-        "Jakarta Mail",
-      ],
-      category: "backend",
-      githubUrl: "https://github.com/Vishwa5395/AuthForge",
-      liveUrl: "http://68.233.102.138:8080",
-      status: "completed",
-      date: "06-25-2026", // Based on your deployment date
-    },
-    {
-      id: 8,
-      title: "SwiftMediLink",
-      description:
-        "A comprehensive healthcare platform designed to seamlessly connect patients with medical professionals, facilitating swift appointment scheduling and secure medical record management.",
-      image: "https://i.postimg.cc/6pdnRMdP/faculty-ranker.png", // Kept same as unknown
-      technologies: [
-        "MongoDB",
-        "Express.js",
-        "React",
-        "Node.js",
-        "REST API",
-        "OAuth",
-        "Machine Learning",
-        "Three.js",
-      ], // Replace with actual tech stack if different
-      category: "full-stack",
-      githubUrl: "https://github.com/hmm183/SIH",
-      liveUrl: "https://swiftmedilink.vercel.app", // Kept same as unknown
-      status: "completed",
-      date: "07-03-2026", // Today's date, update if needed
-    },
-    {
-      id: 9,
-      title: "Captain LLM",
-      description:
-        "An intelligent AI assistant powered by Large Language Models, designed to provide context-aware responses, automate complex tasks, and enhance user productivity through advanced natural language processing.",
-      image: "https://i.postimg.cc/7YXNbHyR/Language-detection.png", // Kept same as unknown
-      technologies: ["Python", "LangChain", "Hugging Face", "FastAPI", "React"], // Replace with actual tech stack if different
-      category: "machine-learning",
-      githubUrl: null,
-      liveUrl: null, // Kept same as unknown
-      status: "in-progress",
-      date: "07-03-2026", // Today's date, update if needed
+      featured: false,
+      date: "2024",
     },
   ];
 

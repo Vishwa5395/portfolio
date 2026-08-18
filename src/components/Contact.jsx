@@ -330,7 +330,7 @@ const Contact = () => {
                 <span className="font-grotesk font-bold">Email Me</span>
               </a>
               <a
-                href="/Ref resume 7.pdf"
+                href="/Ref Resume 11.pdf"
                 download
                 className="btn-brutal-outline flex items-center justify-center gap-2"
               >

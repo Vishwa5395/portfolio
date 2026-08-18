@@ -30,8 +30,10 @@ export default {
         },
       },
       fontFamily: {
-        grotesk: ['"Space Grotesk"', 'sans-serif'],
+        grotesk: ['"W95FA"', '"Space Grotesk"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
+        w95fa: ['"W95FA"', 'sans-serif'],
+        sans: ['"Space Grotesk"', 'sans-serif'],
       },
       boxShadow: {
         'brutal': '4px 4px 0px #1A1A1A',

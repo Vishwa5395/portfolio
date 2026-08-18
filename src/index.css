@@ -6,6 +6,14 @@
    NEO-BRUTALIST BENTO — Design System
    ═══════════════════════════════════════════════════ */
 
+@font-face {
+  font-family: 'W95FA';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('W95FA'), url('/fonts/W95FA.woff') format('woff'), url('/assets/W95FA.woff') format('woff'), url('https://fonts.cdnfonts.com/s/45697/W95FA.woff') format('woff');
+}
+
 /* Base Styles */
 * {
   margin: 0;
@@ -24,6 +32,14 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* W95FA for Headings and Big Sized Text */
+h1, h2, h3, h4, h5, h6,
+.font-w95fa,
+.heading-w95fa,
+.font-grotesk {
+  font-family: 'W95FA', 'Space Grotesk', sans-serif;
 }
 
 .dark body,

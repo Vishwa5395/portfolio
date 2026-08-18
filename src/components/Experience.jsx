@@ -1,119 +1,190 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, MapPin, ExternalLink, Award, Code, Database, Smartphone, Globe, Server, Palette, AirVent } from 'lucide-react';
+import { Calendar, MapPin, Award, Code, Database, Globe, Server, Shield, Cpu, Terminal, Sparkles, CheckCircle2 } from 'lucide-react';
 
 const Experience = () => {
   const [activeTab, setActiveTab] = useState('about');
   const [isVisible, setIsVisible] = useState(false);
 
-  const skills = [
-    { name: 'React', level: 74, icon: <Code size={20} />, color: '#61DAFB' },
-    { name: 'JavaScript', level: 75, icon: <Code size={20} />, color: '#F7DF1E' },
-    { name: 'Python', level: 78, icon: <Code size={20} />, color: '#3776AB' },
-    { name: 'JAVA', level: 88, icon: <Code size={20} />, color: '#3178C6' },
-    { name: 'C/C++', level: 74, icon: <Code size={20} />, color: '#3178C6' },
-    { name: 'MATLAB', level: 83, icon: <Code size={20} />, color: '#3178C6' },
-    { name: 'FireBase', level: 75, icon: <Globe size={20} />, color: '#000000' },
-    { name: 'RESTful APIs', level: 90, icon: <Globe size={20} />, color: '#000000' },
-    { name: 'Node.js', level: 83, icon: <Server size={20} />, color: '#339933' },
-    { name: 'GitHub', level: 87, icon: <Server size={20} />, color: '#61DAFB' },
-    { name: 'Express.js', level: 89, icon: <Server size={20} />, color: '#000000' },
-    { name: 'LangChain', level: 72, icon: <Server size={20} />, color: '#3178C6' },
-    { name: 'Microsoft SQL Server', level: 83, icon: <Database size={20} />, color: '#1572B6' },
-    { name: 'MongoDB', level: 84, icon: <Database size={20} />, color: '#47A248' },
-    { name: 'Prisma', level: 74, icon: <Database size={20} />, color: '#47A248' },
-    { name: 'SQLite', level: 74, icon: <Database size={20} />, color: '#47A248' }
+  const skillCategories = [
+    {
+      title: 'Programming Languages',
+      icon: '💻',
+      skills: [
+        { name: 'Python', icon: '🐍', bg: 'hover:bg-brutal-lime hover:text-brutal-black' },
+        { name: 'Java', icon: '☕', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
+        { name: 'C++', icon: '⚡', bg: 'hover:bg-brutal-blue hover:text-white' },
+        { name: 'C', icon: '🔧', bg: 'hover:bg-brutal-pink hover:text-white' },
+        { name: 'JavaScript', icon: '📜', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
+        { name: 'GoLang', icon: '🐹', bg: 'hover:bg-brutal-mint hover:text-brutal-black' },
+      ]
+    },
+    {
+      title: 'AI & Machine Learning',
+      icon: '🤖',
+      skills: [
+        { name: 'Machine Learning', icon: '🧠', bg: 'hover:bg-brutal-purple hover:text-white' },
+        { name: 'Deep Learning (Autoencoders)', icon: '🔮', bg: 'hover:bg-brutal-pink hover:text-white' },
+        { name: 'Scikit-learn', icon: '📊', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
+        { name: 'SciPy & NumPy', icon: '🔢', bg: 'hover:bg-brutal-blue hover:text-white' },
+        { name: 'NetworkX (Graph Modeling)', icon: '🕸️', bg: 'hover:bg-brutal-lime hover:text-brutal-black' },
+        { name: 'Ridge Regression', icon: '📈', bg: 'hover:bg-brutal-mint hover:text-brutal-black' },
+        { name: 'Isolation Forest', icon: '🌲', bg: 'hover:bg-brutal-purple hover:text-white' },
+        { name: 'Statistical Drift (KS-Test)', icon: '📉', bg: 'hover:bg-brutal-pink hover:text-white' },
+        { name: 'Kafka Streaming', icon: '🚀', bg: 'hover:bg-brutal-lime hover:text-brutal-black' },
+      ]
+    },
+    {
+      title: 'Web & Backend Development',
+      icon: '🌐',
+      skills: [
+        { name: 'React.js', icon: '⚛️', bg: 'hover:bg-brutal-blue hover:text-white' },
+        { name: 'Node.js', icon: '🟢', bg: 'hover:bg-brutal-lime hover:text-brutal-black' },
+        { name: 'Express.js', icon: '🚂', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
+        { name: 'Spring Boot', icon: '🍃', bg: 'hover:bg-brutal-mint hover:text-brutal-black' },
+        { name: 'Flask', icon: '🧪', bg: 'hover:bg-brutal-purple hover:text-white' },
+        { name: 'RESTful APIs', icon: '🔗', bg: 'hover:bg-brutal-pink hover:text-white' },
+        { name: 'Microservices', icon: '🧩', bg: 'hover:bg-brutal-blue hover:text-white' },
+        { name: 'JSON handling', icon: '📋', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
+      ]
+    },
+    {
+      title: 'Databases',
+      icon: '🗄️',
+      skills: [
+        { name: 'MySQL', icon: '🐬', bg: 'hover:bg-brutal-blue hover:text-white' },
+        { name: 'MongoDB', icon: '🍃', bg: 'hover:bg-brutal-lime hover:text-brutal-black' },
+        { name: 'Microsoft SQL Server', icon: '🏢', bg: 'hover:bg-brutal-pink hover:text-white' },
+        { name: 'RDBMS Architecture', icon: '📐', bg: 'hover:bg-brutal-mint hover:text-brutal-black' },
+      ]
+    },
+    {
+      title: 'Cloud & DevOps',
+      icon: '☁️',
+      skills: [
+        { name: 'Git & GitHub', icon: '🐙', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
+        { name: 'Docker', icon: '🐳', bg: 'hover:bg-brutal-blue hover:text-white' },
+        { name: 'Google Cloud Platform', icon: '☁️', bg: 'hover:bg-brutal-pink hover:text-white' },
+        { name: 'Firebase', icon: '🔥', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
+        { name: 'Render / Vercel', icon: '▲', bg: 'hover:bg-brutal-lime hover:text-brutal-black' },
+        { name: 'CI-style Pipelines', icon: '⚙️', bg: 'hover:bg-brutal-purple hover:text-white' },
+      ]
+    },
+    {
+      title: 'Security, Auth & Core CS',
+      icon: '🛡️',
+      skills: [
+        { name: 'JWT', icon: '🔑', bg: 'hover:bg-brutal-pink hover:text-white' },
+        { name: 'Bcrypt.js', icon: '🔒', bg: 'hover:bg-brutal-mint hover:text-brutal-black' },
+        { name: 'OAuth (Google Auth)', icon: '🛡️', bg: 'hover:bg-brutal-blue hover:text-white' },
+        { name: 'Data Structures & Algorithms', icon: '📐', bg: 'hover:bg-brutal-lime hover:text-brutal-black' },
+        { name: 'OOP', icon: '🧱', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
+        { name: 'DBMS', icon: '💾', bg: 'hover:bg-brutal-purple hover:text-white' },
+        { name: 'UI/UX Design', icon: '🎨', bg: 'hover:bg-brutal-pink hover:text-white' },
+        { name: 'Agile Teamwork', icon: '🤝', bg: 'hover:bg-brutal-mint hover:text-brutal-black' },
+      ]
+    }
   ];
 
   const experiences = [
     {
-      title: 'Full Stack Summer Intern',
+      title: 'Full Stack Developer Intern',
       company: 'NETEFIE',
       location: 'Remote',
-      duration: 'Jun 2025 - Aug 2025',
-      type: 'Part-time',
-      description: 'Developing a Hospital Management System for big giant hospitals like apollo, apex and other clients.',
+      duration: 'Jun 2025 – Aug 2025',
+      type: 'Remote Internship',
+      description: 'Built and shipped production-grade full-stack features using React.js, Node.js, and Express, integrating RESTful APIs with MySQL/MongoDB for production use.',
       achievements: [
-        'Learnt working with NextJS',
-        'Learnt about company level architecture and culture',
-        'Introduced with new technologies in backend like NestJS, Prisma',
+        'Built and shipped full-stack features using React.js, Node.js, and Express',
+        'Integrated secure RESTful APIs with MySQL and MongoDB databases for production use',
+        'Optimized client-server data flow and microservice architecture responsiveness',
       ],
-      technologies: ['NextJS', 'NestJS', 'Prisma', 'Docker', 'TypeScript','Tailwind CSS']
+      technologies: ['React.js', 'Node.js', 'Express.js', 'RESTful APIs', 'MySQL', 'MongoDB']
     },
     {
-      title: 'India Space Labs Winter Internship',
-      company: 'ISRO',
-      location: 'VIT-AP University, Andhra Pradesh',
-      duration: 'Dec 2024- Jan 2025',
-      type: 'Winter Internship Training',
-      description: 'Participants works closely with various verticals, divisions, and cells of Space and receive training in Drone Technology (Air Taxi), CanSat and CubeSat (Student Satellite), Space Entrepreneurship, and Astronomy.',
-      achievements: [
-        'Completed a month-long internship with hands-on experience in drone technology and satellite systems',
-        'Learned about the latest advancements in space technology and its applications',
-        'Made significant contributions to team projects, enhancing my understanding of space systems',
-        'Understood the practical applications of space technology in real-world scenarios',
-      ],
-      technologies: ['Drone technology', 'Satellitle technology', 'Drone maneuverability', 'Physics of Air Taxi']
-    },
-    {
-      title: 'Web Developer Intern',
-      company: 'Bharat Intern',
+      title: 'Winter Internship — Space Technology',
+      company: 'India Space Labs, ISRO',
       location: 'Remote',
-      duration: 'Aug 2024 - Sep 2024',
-      type: 'Virtual Internship',
-      description: 'Gained hands-on experience in web development, working on various client projects and learning industry best practices.',
+      duration: 'Dec 2024 – Jan 2025',
+      type: 'Winter Internship Training',
+      description: 'Completed a certified space-technology research program, applying data analysis and Python to real-world aerospace datasets.',
       achievements: [
-        'Contributed to 3 client projects during internship period',
-        'Learned and implemented 3 new technologies',
+        'Completed a certified space-technology research program analyzing real-world aerospace datasets',
+        'Applied Python data analysis pipelines to space telemetry and satellite positioning data',
+        'Gained hands-on training in Drone Technology (Air Taxi), CanSat & CubeSat (Student Satellite), and Space Entrepreneurship',
       ],
-      technologies: ['HTML', 'CSS', 'JavaScript']
+      technologies: ['Python', 'Data Analysis', 'Aerospace Datasets', 'Drone Tech', 'Space Systems']
     }
   ];
 
   const education = [
     {
-      degree: 'Bachelor of Technology in Computer Science',
-      institution: 'VIT-AP University',
+      degree: 'B.Tech in Computer Science Engineering',
+      institution: 'Vellore Institute of Technology (VIT-AP)',
       location: 'Andhra Pradesh, India',
-      duration: '2023 - 2027',
-      grade: 'CGPA: 9.00/10',
-      description: 'Specialized in software engineering and web technologies. Active member of tech societies like GDG and CSI.'
+      duration: '2023 – 2027',
+      grade: 'CGPA: 8.99 | 2027',
+      description: 'Specialized in AI/ML systems, cloud microservices, and DSA fundamentals. Active member of Google Developer Group (GDG) OnCampus and CSI chapter.'
+    }
+  ];
+
+  const achievements = [
+    {
+      title: 'Winner: Best Local Impact Award',
+      event: 'NASA Space Apps Challenge 2024',
+      badge: '🏆 Winner',
+      color: 'bg-brutal-lime text-brutal-black'
     },
     {
-      degree: 'Intermediate',
-      institution: 'PBRP Academy',
-      location: 'Uttar Pradesh, India',
-      duration: '2020 - 2021',
-      grade: '70.6%',
-      description: 'Completed My Schooling with CBSE Board'
+      title: 'Runner-Up',
+      event: 'MathClub Hackathon, VIT-AP University',
+      badge: '🥈 Runner-Up',
+      color: 'bg-brutal-pink text-white'
+    },
+    {
+      title: 'Selected for Round 1',
+      event: 'Smart India Hackathon (SIH)',
+      badge: '🎯 SIH Selected',
+      color: 'bg-brutal-yellow text-brutal-black'
+    },
+    {
+      title: 'Cloud Projects & Tech Community',
+      event: 'Google Developer Group (GDG) OnCampus, VIT-AP',
+      badge: '☁️ GDG OnCampus',
+      color: 'bg-brutal-blue text-white'
     }
   ];
 
   const certifications = [
     {
-      name: 'Stateflow & Simulink ',
-      issuer: 'MATLAB',
-      date: '2024',
-      credentialId: null
+      name: 'Google Cloud Essentials',
+      issuer: 'Google Cloud',
+      date: 'Certified',
+      color: 'bg-brutal-blue text-white'
     },
     {
-      name: 'Cloud Computing',
-      issuer: 'BlackBucks',
-      date: '2025',
-      credentialId: null
+      name: 'Web Development Bootcamp',
+      issuer: 'Udemy / Online',
+      date: 'Certified',
+      color: 'bg-brutal-lime text-brutal-black'
     },
     {
-      name: 'NASA Space Apps Challenge',
-      issuer: 'NASA',
-      date: '2024',
-      credentialId: null
+      name: 'MATLAB (Basics, Simulink, Stateflow)',
+      issuer: 'MathWorks',
+      date: 'Certified',
+      color: 'bg-brutal-pink text-white'
     },
     {
-      name: 'Winter Internship Training',
-      issuer: 'India Space labs',
-      date: '2025',
-      credentialId: null
+      name: 'CSI Club Chapter Completion',
+      issuer: 'Computer Society of India (CSI)',
+      date: 'Certified',
+      color: 'bg-brutal-yellow text-brutal-black'
     },
-    
+    {
+      name: 'Cloud-Computing Certificate',
+      issuer: 'BlackBucks / NPTEL',
+      date: 'Certified',
+      color: 'bg-brutal-mint text-brutal-black'
+    }
   ];
 
   useEffect(() => {
@@ -134,44 +205,6 @@ const Experience = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Helper to get skill category emoji
-  const getSkillEmoji = (icon) => {
-    if (icon.type === Code) return '💻';
-    if (icon.type === Globe) return '🌐';
-    if (icon.type === Server) return '⚙️';
-    if (icon.type === Database) return '🗄️';
-    return '💻';
-  };
-
-  const SkillBar = ({ skill, index }) => (
-    <div
-      className="transform transition-all duration-1000"
-      style={{ 
-        transitionDelay: `${index * 100}ms`,
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'translateY(0)' : 'translateY(20px)'
-      }}
-    >
-      <div className="flex items-center justify-between mb-2">
-        <div className="flex items-center gap-2">
-          <span className="text-lg">{getSkillEmoji(skill.icon)}</span>
-          <span className="text-brutal-black dark:text-dark-text font-mono font-bold text-sm">{skill.name}</span>
-        </div>
-        <span className="text-brutal-black dark:text-dark-text font-mono font-bold text-sm">{skill.level}%</span>
-      </div>
-      <div className="h-4 bg-white dark:bg-dark-surface border-3 border-brutal-black dark:border-dark-border rounded-md overflow-hidden">
-        <div
-          className="h-full bg-brutal-lime transition-all duration-1000 ease-out"
-          style={{
-            width: isVisible ? `${skill.level}%` : '0%',
-            transitionDelay: `${index * 100 + 500}ms`
-          }}
-        />
-      </div>
-    </div>
-  );
-
-  // Accent colors cycling for experience cards
   const accentColors = ['border-l-brutal-lime', 'border-l-brutal-pink', 'border-l-brutal-blue'];
   const accentBgs = ['bg-brutal-lime', 'bg-brutal-pink', 'bg-brutal-blue'];
 
@@ -185,18 +218,18 @@ const Experience = () => {
         <div className="text-center mb-16">
           <div className="flex items-center justify-center gap-3 text-brutal-black dark:text-dark-text text-lg font-mono font-bold mb-4 uppercase tracking-widest">
             <div className="w-8 h-1 bg-brutal-black dark:bg-dark-text"></div>
-            <span>About Me</span>
+            <span>About & Skills</span>
             <div className="w-8 h-1 bg-brutal-black dark:bg-dark-text"></div>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-6xl font-grotesk font-black text-brutal-black dark:text-dark-text mb-4">
-            Know More{' '}
+            Engineering{' '}
             <span className="relative inline-block">
-              <span className="relative z-10">About Me</span>
+              <span className="relative z-10">& Expertise</span>
               <span className="absolute bottom-1 left-0 w-full h-4 bg-brutal-lime -z-0"></span>
             </span>
           </h2>
           <p className="text-xl text-brutal-black/70 dark:text-dark-text/70 max-w-3xl mx-auto font-grotesk">
-            Software developer with expertise in modern web technologies and a track record of delivering exceptional digital solutions.
+            AI/ML-driven Full-Stack Software Engineer with hands-on experience building production-grade ML systems, RESTful microservices, and scalable cloud applications.
           </p>
         </div>
 
@@ -206,7 +239,7 @@ const Experience = () => {
             { id: 'about', label: 'About', icon: <Award size={20} /> },
             { id: 'skills', label: 'Skills', icon: <Code size={20} /> },
             { id: 'experience', label: 'Experience', icon: <Calendar size={20} /> },
-            { id: 'education', label: 'Education', icon: <Award size={20} /> }
+            { id: 'education', label: 'Education & Honors', icon: <Award size={20} /> }
           ].map((tab) => (
             <button
               key={tab.id}
@@ -226,7 +259,7 @@ const Experience = () => {
         </div>
 
         {/* Tab Content */}
-        <div className="min-h-[600px]" role="tabpanel">
+        <div className="min-h-[500px]" role="tabpanel">
           {/* About Tab */}
           {activeTab === 'about' && (
             <div className="grid lg:grid-cols-2 gap-8 items-start">
@@ -234,49 +267,45 @@ const Experience = () => {
               <div className="space-y-6">
                 <div className="bg-white dark:bg-dark-card border-3 border-brutal-black dark:border-dark-border rounded-md p-6 shadow-brutal dark:shadow-brutal-dark">
                   <h3 className="text-2xl md:text-3xl font-grotesk font-black text-brutal-black dark:text-dark-text mb-4">
-                    I'm a{' '}
+                    AI/ML-Driven{' '}
                     <span className="relative inline-block">
-                      <span className="relative z-10">Full Stack Developer</span>
+                      <span className="relative z-10">Full-Stack Engineer</span>
                       <span className="absolute bottom-0 left-0 w-full h-3 bg-brutal-lime -z-0"></span>
-                    </span>{' '}
-                    with a curiosity of creating amazing digital experiences.
+                    </span>
                   </h3>
+                  <p className="text-brutal-black dark:text-dark-text text-base sm:text-lg leading-relaxed font-grotesk">
+                    Building production-grade machine learning systems, RESTful microservices, and scalable cloud-native applications in Python, Java, and JavaScript.
+                  </p>
                 </div>
 
                 <div className="bg-white dark:bg-dark-card border-3 border-brutal-black dark:border-dark-border rounded-md p-6 shadow-brutal-sm dark:shadow-brutal-dark-sm">
-                  <div className="space-y-4 text-brutal-black dark:text-dark-text text-lg leading-relaxed font-grotesk">
+                  <div className="space-y-4 text-brutal-black dark:text-dark-text text-base leading-relaxed font-grotesk">
                     <p>
-                      I specialize in building scalable, 
-                      user-friendly applications using modern technologies like React, Node.js, and MongoDB.
+                      Skilled in unsupervised ML pipelines, real-time data streaming (Kafka), and secure backend APIs, with measurable results in national-level hackathons like SIH and NASA Space Apps.
                     </p>
                     <p>
-                      I believe in writing clean, maintainable code and following best practices to deliver 
-                      high-quality solutions matching client's expectations.
-                    </p>
-                    <p>
-                      When I'm not coding, you can find me exploring new technologies, contributing to open-source 
-                      projects, or drinking coffee and binge watching a youtube video.
+                      Bringing strong Data Structures & Algorithms fundamentals, OOP principles, and end-to-end engineering ownership to complex software products.
                     </p>
                   </div>
                 </div>
-                
+
                 {/* Personal Info Bento Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="bg-brutal-lime border-3 border-brutal-black rounded-md p-4 shadow-brutal-sm">
                     <div className="text-brutal-black/60 font-mono text-xs uppercase tracking-wide mb-1">Name</div>
-                    <div className="text-brutal-black font-grotesk font-bold">Vishwanath</div>
+                    <div className="text-brutal-black font-grotesk font-bold">Vishwanath Tiwari</div>
                   </div>
                   <div className="bg-brutal-pink border-3 border-brutal-black rounded-md p-4 shadow-brutal-sm">
-                    <div className="text-brutal-black/60 font-mono text-xs uppercase tracking-wide mb-1">Email</div>
-                    <div className="text-brutal-black font-grotesk font-bold text-xs sm:text-sm break-all">tiwarivishwanath5395@gmail.com</div>
+                    <div className="text-white/80 font-mono text-xs uppercase tracking-wide mb-1">Email</div>
+                    <div className="text-white font-grotesk font-bold text-xs sm:text-sm break-all">tiwarivishwanath5395@gmail.com</div>
                   </div>
                   <div className="bg-brutal-blue border-3 border-brutal-black rounded-md p-4 shadow-brutal-sm">
-                    <div className="text-white/70 font-mono text-xs uppercase tracking-wide mb-1">Location</div>
+                    <div className="text-white/80 font-mono text-xs uppercase tracking-wide mb-1">Location</div>
                     <div className="text-white font-grotesk font-bold">Kanpur, UP, India</div>
                   </div>
                 </div>
               </div>
-              
+
               {/* Right Column — Code Editor Card */}
               <div className="relative">
                 <div className="w-full bg-white border-3 border-brutal-black rounded-md shadow-brutal-lg overflow-hidden">
@@ -285,67 +314,57 @@ const Experience = () => {
                     <div className="w-3 h-3 bg-red-500 rounded-full"></div>
                     <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
                     <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                    <span className="ml-3 text-white/50 font-mono text-xs">developer.js</span>
+                    <span className="ml-3 text-white/50 font-mono text-xs">engineer_profile.py</span>
                   </div>
                   {/* Code content */}
                   <div className="p-6 bg-brutal-black">
                     <div className="font-mono text-sm space-y-2">
-                      <div className="text-brutal-lime">const developer = {'{'}</div>
-                      <div className="text-white ml-4">name: <span className="text-brutal-yellow">"Vishwanath"</span>,</div>
-                      <div className="text-white ml-4">role: <span className="text-brutal-yellow">"Full Stack Developer"</span>,</div>
-                      <div className="text-white ml-4">skills: [<span className="text-brutal-yellow">"React"</span>, <span className="text-brutal-yellow">"Node.js"</span>, <span className="text-brutal-yellow">"MongoDB"</span>],</div>
-                      <div className="text-white ml-4">passion: <span className="text-brutal-yellow">"Creating amazing apps"</span>,</div>
-                      <div className="text-white ml-4">coffee: <span className="text-brutal-yellow">"☕☕☕☕☕"</span></div>
-                      <div className="text-brutal-lime">{'}'}</div>
+                      <div className="text-brutal-lime">class Engineer:</div>
+                      <div className="text-white ml-4">name = <span className="text-brutal-yellow">"Vishwanath Tiwari"</span></div>
+                      <div className="text-white ml-4">role = <span className="text-brutal-yellow">"Full-Stack & AI/ML Software Engineer"</span></div>
+                      <div className="text-white ml-4">education = <span className="text-brutal-yellow">"VIT-AP (CGPA: 8.91)"</span></div>
+                      <div className="text-white ml-4">core = [<span className="text-brutal-yellow">"Python"</span>, <span className="text-brutal-yellow">"Java"</span>, <span className="text-brutal-yellow">"React"</span>, <span className="text-brutal-yellow">"Node"</span>, <span className="text-brutal-yellow">"ML/Kafka"</span>]</div>
+                      <div className="text-white ml-4">achievements = [<span className="text-brutal-yellow">"NASA Space Apps Winner"</span>, <span className="text-brutal-yellow">"SIH Round 1"</span>]</div>
+                      <div className="text-brutal-lime">    def solve_problem(self, challenge):</div>
+                      <div className="text-white ml-8">return <span className="text-brutal-yellow">"Scalable & High Performance Solution"</span></div>
                     </div>
                   </div>
                 </div>
                 {/* Decorative sticker */}
                 <div className="absolute -top-3 -right-3 bg-brutal-yellow border-3 border-brutal-black rounded-md px-3 py-1 font-mono text-xs font-bold rotate-6 shadow-brutal-sm">
-                  {'</>'}  dev.js
+                  {'</>'} engineer.py
                 </div>
               </div>
             </div>
           )}
 
-          {/* Skills Tab */}
+          {/* Skills Tab (Redesigned Non-Bar Layout) */}
           {activeTab === 'skills' && (
             <div className="space-y-8">
-              {/* Code Languages */}
-              <div className="bg-white dark:bg-dark-card border-3 border-brutal-black dark:border-dark-border rounded-md p-6 shadow-brutal dark:shadow-brutal-dark">
-                <h3 className="font-grotesk font-black text-xl text-brutal-black dark:text-dark-text mb-6 flex items-center gap-2">
-                  <span className="text-2xl">💻</span> Programming Languages
-                </h3>
-                <div className="grid lg:grid-cols-2 gap-x-8 gap-y-4">
-                  {skills.filter((_, i) => i < 6).map((skill, index) => (
-                    <SkillBar key={skill.name} skill={skill} index={index} />
-                  ))}
+              {skillCategories.map((category, catIdx) => (
+                <div
+                  key={catIdx}
+                  className="bg-white dark:bg-dark-card border-3 border-brutal-black dark:border-dark-border rounded-md p-6 shadow-brutal dark:shadow-brutal-dark"
+                >
+                  <h3 className="font-grotesk font-black text-xl text-brutal-black dark:text-dark-text mb-6 flex items-center gap-3">
+                    <span className="text-3xl">{category.icon}</span>
+                    <span>{category.title}</span>
+                  </h3>
+                  <div className="flex flex-wrap gap-3">
+                    {category.skills.map((skill, sIdx) => (
+                      <div
+                        key={sIdx}
+                        className={`group flex items-center gap-2 px-4 py-2.5 bg-cream dark:bg-dark-surface border-3 border-brutal-black dark:border-dark-border rounded-md shadow-brutal-sm dark:shadow-brutal-dark-sm transition-all duration-200 cursor-default hover:-translate-y-1 hover:shadow-brutal dark:hover:shadow-brutal-dark ${skill.bg}`}
+                      >
+                        <span className="text-xl transform group-hover:scale-125 transition-transform duration-200">{skill.icon}</span>
+                        <span className="font-grotesk font-bold text-sm sm:text-base text-brutal-black dark:text-dark-text transition-colors duration-200">
+                          {skill.name}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
-
-              {/* Web / Frameworks */}
-              <div className="bg-white dark:bg-dark-card border-3 border-brutal-black dark:border-dark-border rounded-md p-6 shadow-brutal dark:shadow-brutal-dark">
-                <h3 className="font-grotesk font-black text-xl text-brutal-black dark:text-dark-text mb-6 flex items-center gap-2">
-                  <span className="text-2xl">🌐</span> Web & Frameworks
-                </h3>
-                <div className="grid lg:grid-cols-2 gap-x-8 gap-y-4">
-                  {skills.filter((_, i) => i >= 6 && i < 12).map((skill, index) => (
-                    <SkillBar key={skill.name} skill={skill} index={index} />
-                  ))}
-                </div>
-              </div>
-
-              {/* Databases */}
-              <div className="bg-white dark:bg-dark-card border-3 border-brutal-black dark:border-dark-border rounded-md p-6 shadow-brutal dark:shadow-brutal-dark">
-                <h3 className="font-grotesk font-black text-xl text-brutal-black dark:text-dark-text mb-6 flex items-center gap-2">
-                  <span className="text-2xl">🗄️</span> Databases
-                </h3>
-                <div className="grid lg:grid-cols-2 gap-x-8 gap-y-4">
-                  {skills.filter((_, i) => i >= 12).map((skill, index) => (
-                    <SkillBar key={skill.name} skill={skill} index={index} />
-                  ))}
-                </div>
-              </div>
+              ))}
             </div>
           )}
 
@@ -362,7 +381,7 @@ const Experience = () => {
                       <h3 className="text-2xl font-grotesk font-black text-brutal-black dark:text-dark-text mb-2">{exp.title}</h3>
                       <div className="flex items-center gap-3 mb-2">
                         <span className="font-grotesk font-bold text-lg text-brutal-black dark:text-dark-text">{exp.company}</span>
-                        <span className={`${accentBgs[index % accentBgs.length]} border-3 border-brutal-black rounded-md px-3 py-0.5 font-mono text-xs font-bold rotate-[-2deg] inline-block shadow-brutal-sm`}>
+                        <span className={`${accentBgs[index % accentBgs.length]} border-3 border-brutal-black rounded-md px-3 py-0.5 font-mono text-xs font-bold rotate-[-2deg] inline-block shadow-brutal-sm text-brutal-black`}>
                           {exp.type}
                         </span>
                       </div>
@@ -382,11 +401,11 @@ const Experience = () => {
                   <p className="text-brutal-black/80 dark:text-dark-text/80 mb-6 font-grotesk text-lg">{exp.description}</p>
                   
                   <div className="mb-6">
-                    <h4 className="text-lg font-grotesk font-bold text-brutal-black dark:text-dark-text mb-3">Key Achievements:</h4>
+                    <h4 className="text-lg font-grotesk font-bold text-brutal-black dark:text-dark-text mb-3">Key Highlights:</h4>
                     <ul className="space-y-2">
                       {exp.achievements.map((achievement, i) => (
                         <li key={i} className="flex items-start gap-2 text-brutal-black/80 dark:text-dark-text/80 font-grotesk">
-                          <div className="w-2 h-2 bg-brutal-lime border border-brutal-black rounded-sm mt-2 flex-shrink-0"></div>
+                          <div className="w-2.5 h-2.5 bg-brutal-lime border border-brutal-black rounded-sm mt-1.5 flex-shrink-0"></div>
                           <span>{achievement}</span>
                         </li>
                       ))}
@@ -408,7 +427,7 @@ const Experience = () => {
             </div>
           )}
 
-          {/* Education Tab */}
+          {/* Education & Honors Tab */}
           {activeTab === 'education' && (
             <div className="space-y-8">
               {education.map((edu, index) => (
@@ -439,40 +458,57 @@ const Experience = () => {
                       <p className="text-brutal-black/80 dark:text-dark-text/80 font-grotesk">{edu.description}</p>
                     </div>
                     {/* Decorative sticker for grade */}
-                    <div className="bg-brutal-lime border-3 border-brutal-black rounded-md px-4 py-2 font-mono text-sm font-bold rotate-3 shadow-brutal-sm hidden sm:block">
+                    <div className="bg-brutal-lime text-brutal-black border-3 border-brutal-black rounded-md px-4 py-2 font-mono text-sm font-bold rotate-3 shadow-brutal-sm hidden sm:block">
                       🎓 {edu.grade}
                     </div>
                   </div>
                 </div>
               ))}
               
+              {/* Achievements & Hackathons Section */}
+              <div className="bg-white dark:bg-dark-card border-3 border-brutal-black dark:border-dark-border rounded-md p-8 shadow-brutal dark:shadow-brutal-dark">
+                <h3 className="text-2xl font-grotesk font-black text-brutal-black dark:text-dark-text mb-6 flex items-center gap-2">
+                  <span className="text-2xl">🥇</span> Key Achievements & Hackathons
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {achievements.map((item, index) => (
+                    <div
+                      key={index}
+                      className="bg-cream dark:bg-dark-surface border-3 border-brutal-black dark:border-dark-border rounded-md p-5 shadow-brutal-sm hover:-translate-y-1 hover:shadow-brutal transition-all duration-200 flex flex-col justify-between"
+                    >
+                      <div>
+                        <span className={`inline-block px-3 py-1 font-mono text-xs font-bold border-2 border-brutal-black rounded-md mb-2 ${item.color}`}>
+                          {item.badge}
+                        </span>
+                        <h4 className="font-grotesk font-bold text-brutal-black dark:text-dark-text text-base mb-1">{item.title}</h4>
+                        <p className="text-brutal-black/70 dark:text-dark-text/70 font-mono text-xs">{item.event}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               {/* Certifications Section */}
               <div className="bg-white dark:bg-dark-card border-3 border-brutal-black dark:border-dark-border rounded-md p-8 shadow-brutal dark:shadow-brutal-dark">
                 <h3 className="text-2xl font-grotesk font-black text-brutal-black dark:text-dark-text mb-6 flex items-center gap-2">
                   <span className="text-2xl">🏆</span> Certifications
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {certifications.map((cert, index) => {
-                    const certColors = ['bg-brutal-lime', 'bg-brutal-pink', 'bg-brutal-blue', 'bg-brutal-yellow'];
-                    return (
-                      <div
-                        key={index}
-                        className={`${certColors[index % certColors.length]} border-3 border-brutal-black rounded-md p-5 shadow-brutal-sm hover:-translate-y-1 hover:shadow-brutal transition-all duration-200`}
-                      >
-                        <div className="flex items-center gap-2 mb-3">
-                          <Award size={20} className="text-brutal-black" />
-                          <h4 className="font-grotesk font-bold text-brutal-black text-sm">{cert.name}</h4>
-                        </div>
-                        <p className="text-brutal-black/70 font-mono text-xs mb-2">{cert.issuer}</p>
-                        <div className="flex items-center justify-between text-sm">
-                          <span className="text-brutal-black/60 font-mono text-xs">{cert.date}</span>
-                          {cert.credentialId && (
-                            <span className="text-brutal-black font-mono text-xs font-bold">{cert.credentialId}</span>
-                          )}
-                        </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {certifications.map((cert, index) => (
+                    <div
+                      key={index}
+                      className="bg-cream dark:bg-dark-surface border-3 border-brutal-black dark:border-dark-border rounded-md p-5 shadow-brutal-sm hover:-translate-y-1 hover:shadow-brutal transition-all duration-200"
+                    >
+                      <div className="flex items-center gap-2 mb-2">
+                        <Award size={18} className="text-brutal-pink flex-shrink-0" />
+                        <h4 className="font-grotesk font-bold text-brutal-black dark:text-dark-text text-sm">{cert.name}</h4>
                       </div>
-                    );
-                  })}
+                      <p className="text-brutal-black/70 dark:text-dark-text/70 font-mono text-xs mb-2">{cert.issuer}</p>
+                      <span className={`inline-block px-2.5 py-0.5 text-xs font-mono font-bold border-2 border-brutal-black rounded-md ${cert.color}`}>
+                        {cert.date}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
