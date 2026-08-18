@@ -87,7 +87,7 @@ const Footer = () => {
         <div className="flex flex-col items-center gap-4">
           <div className="flex items-center gap-3 text-sm font-mono">
             <span className="px-2 py-0.5 font-bold text-brutal-black dark:text-dark-text text-base tracking-wide" style={{ boxDecorationBreak: 'clone' }}>
-              Handcrafted by Me © 2024 using
+              Handcrafted by Me © 2024 using & Last updated in 2026
             </span>
           </div>
 

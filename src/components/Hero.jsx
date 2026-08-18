@@ -36,13 +36,6 @@ const Hero = () => {
     });
   }, []);
 
-  const scrollToAbout = () => {
-    const aboutSection = document.getElementById('about');
-    if (aboutSection) {
-      aboutSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <section
       id="home"
@@ -179,16 +172,7 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-6 sm:bottom-8 left-1/2 transform -translate-x-1/2">
-        <button
-          onClick={scrollToAbout}
-          className="group flex flex-col items-center gap-1 text-brutal-black dark:text-dark-text hover:-translate-y-1 transition-transform duration-200"
-        >
-          <span className="text-xs font-mono font-bold uppercase tracking-widest">Scroll</span>
-          <ChevronDown size={24} className="animate-bounce" strokeWidth={3} />
-        </button>
-      </div>
+      
     </section>
   );
 };

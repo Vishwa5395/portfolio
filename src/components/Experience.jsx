@@ -76,14 +76,14 @@ const Experience = () => {
       location: 'Andhra Pradesh, India',
       duration: '2023 - 2027',
       grade: 'CGPA: 9.00/10',
-      description: 'Specialized in software engineering and web technologies. Active member of coding club and tech societies.'
+      description: 'Specialized in software engineering and web technologies. Active member of tech societies like GDG and CSI.'
     },
     {
       degree: 'Intermediate',
       institution: 'PBRP Academy',
       location: 'Uttar Pradesh, India',
       duration: '2020 - 2021',
-      grade: '74.93%',
+      grade: '70.6%',
       description: 'Completed My Schooling with CBSE Board'
     }
   ];
