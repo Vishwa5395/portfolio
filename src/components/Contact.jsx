@@ -293,7 +293,7 @@ const Contact = () => {
               </a>
 
               <p className="pt-1 text-center font-mono text-xs text-brutal-black/50 dark:text-dark-text/50 uppercase tracking-wider">
-                ⚡ Opens interactive calendar popup — instant invite
+                ⚡ Opens interactive calendar popup - instant invite
               </p>
             </div>
           </div>

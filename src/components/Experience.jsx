@@ -286,7 +286,7 @@ const Experience = () => {
           {/* About Tab */}
           {activeTab === 'about' && (
             <div className="grid lg:grid-cols-2 gap-8 items-start">
-              {/* Left Column — About Text Cards */}
+              {/* Left Column - About Text Cards */}
               <div className="space-y-6">
                 <div className="bg-white dark:bg-dark-card border-3 border-brutal-black dark:border-dark-border rounded-md p-6 shadow-brutal dark:shadow-brutal-dark">
                   <h3 className="text-2xl md:text-3xl font-grotesk font-black text-brutal-black dark:text-dark-text mb-4">
@@ -304,7 +304,7 @@ const Experience = () => {
                 <div className="bg-white dark:bg-dark-card border-3 border-brutal-black dark:border-dark-border rounded-md p-6 shadow-brutal-sm dark:shadow-brutal-dark-sm">
                   <div className="space-y-4 text-brutal-black dark:text-dark-text text-base leading-relaxed font-grotesk">
                     <p>
-                      Designed DiMaxProp, a custom DTN routing algorithm for an off-grid Android mesh messenger over BLE, Wi-Fi Direct, and ESP32 LoRa hubs, and built Kharcha-Suraksha — a fraud detection pipeline reaching 0.9618 PR-AUC on 1.85M transactions.
+                      Designed DiMaxProp, a custom DTN routing algorithm for an off-grid Android mesh messenger over BLE, Wi-Fi Direct, and ESP32 LoRa hubs, and built Kharcha-Suraksha - a fraud detection pipeline reaching 0.9618 PR-AUC on 1.85M transactions.
                     </p>
                     <p>
                       Co-inventor of a published Govt. of India healthcare patent (Jan 2026) using drift-aware TinyML continual learning (EWC). Full-stack internship experience at NETEFIE, ISRO winter research training, and NASA Space Apps 2024 Best Local Impact Award winner.
@@ -329,7 +329,7 @@ const Experience = () => {
                 </div>
               </div>
 
-              {/* Right Column — Code Editor Card */}
+              {/* Right Column - Code Editor Card */}
               <div className="relative">
                 <div className="w-full bg-white border-3 border-brutal-black rounded-md shadow-brutal-lg overflow-hidden">
                   {/* Title bar */}

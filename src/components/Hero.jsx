@@ -53,7 +53,7 @@ const Hero = () => {
           }`}
         >
 
-          {/* ===== TILE 1: Name + Role (Large — spans 2 cols) ===== */}
+          {/* ===== TILE 1: Name + Role (Large - spans 2 cols) ===== */}
           <div className="sm:col-span-2 bg-brutal-black text-white border-3 border-brutal-black dark:border-dark-border rounded-md shadow-brutal dark:shadow-brutal-dark p-6 sm:p-8 flex flex-col justify-center min-h-[200px] sm:min-h-[240px]">
             <div className="flex items-center gap-2 mb-1">
               <span className="text-sm font-mono text-brutal-lime tracking-widest uppercase">Hello, I'm</span>
@@ -111,14 +111,14 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* ===== TILE 4: Description + Location + Sticker (medium — spans 2 cols) ===== */}
+          {/* ===== TILE 4: Description + Location + Sticker (medium - spans 2 cols) ===== */}
           <div className="sm:col-span-2 bg-white dark:bg-dark-card border-3 border-brutal-black dark:border-dark-border rounded-md shadow-brutal dark:shadow-brutal-dark p-6 sm:p-8 relative overflow-hidden">
             {/* Open to Work sticker */}
             <div className="sticker absolute -top-1 -right-1 sm:top-3 sm:right-3 bg-brutal-lime text-brutal-black font-grotesk font-extrabold text-xs sm:text-sm px-3 py-1.5 border-3 border-brutal-black dark:border-dark-border rounded-md shadow-brutal-sm dark:shadow-brutal-dark-sm z-10">
               Open to Work ✦
             </div>
             <p className="text-base sm:text-lg text-brutal-black dark:text-dark-text leading-relaxed font-grotesk max-w-xl mb-4 pr-0 sm:pr-20">
-              Computer Science undergraduate (CGPA 9.03, class of 2027) building distributed, machine learning, and full-stack systems — creator of DiMaxProp and a 0.96 PR-AUC fraud detection pipeline.
+              Computer Science undergraduate (CGPA 9.03, class of 2027) building distributed, machine learning, and full-stack systems - creator of DiMaxProp and a 0.96 PR-AUC fraud detection pipeline.
             </p>
             <div className="flex items-center gap-2 text-brutal-black dark:text-dark-text font-mono text-sm">
               <MapPin size={16} className="text-brutal-pink flex-shrink-0" />
@@ -144,7 +144,7 @@ const Hero = () => {
             </div>
           ))}
 
-          {/* ===== TILE 8: CTA Buttons (medium — spans 2+ cols on larger) ===== */}
+          {/* ===== TILE 8: CTA Buttons (medium - spans 2+ cols on larger) ===== */}
           <div className="sm:col-span-2 lg:col-span-2 bg-cream-dark dark:bg-dark-surface border-3 border-brutal-black dark:border-dark-border rounded-md shadow-brutal dark:shadow-brutal-dark p-5 sm:p-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <a
               href="/Ref Resume 11.pdf"

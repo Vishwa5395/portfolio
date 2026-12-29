@@ -296,7 +296,7 @@ const Projects = () => {
             </p>
           </div>
 
-          {/* Stats Grid — Bento cards with accent colors */}
+          {/* Stats Grid - Bento cards with accent colors */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
             {[
               {
@@ -353,7 +353,7 @@ const Projects = () => {
                 />
               </div>
 
-              {/* Category Filters — brutalist pill buttons */}
+              {/* Category Filters - brutalist pill buttons */}
               <div className="flex gap-2 overflow-x-auto pb-2 lg:pb-0 -mx-1 px-1">
                 {categories.map((category) => (
                   <button
@@ -387,7 +387,7 @@ const Projects = () => {
       {/* Projects Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-20 relative z-10">
         {isLoading ? (
-          // Loading State — brutalist skeleton
+          // Loading State - brutalist skeleton
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[...Array(6)].map((_, index) => (
               <div
@@ -425,7 +425,7 @@ const Projects = () => {
             ))}
           </div>
         ) : (
-          // No Results State — big bold with fun emoji
+          // No Results State - big bold with fun emoji
           <div className="text-center py-20">
             <div className="text-7xl mb-6">🧐</div>
             <h3 className="text-3xl font-bold text-brutal-black dark:text-dark-text font-grotesk mb-4 uppercase">

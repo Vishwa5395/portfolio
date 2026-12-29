@@ -72,7 +72,7 @@ const ProjectCard = ({ project, index = 0 }) => {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Featured Badge — sticker style */}
+      {/* Featured Badge - sticker style */}
       {featured && (
         <div className="absolute top-3 left-3 z-20 flex items-center gap-1 px-3 py-1 bg-brutal-lime text-brutal-black text-sm font-bold font-grotesk border-3 border-brutal-black rounded-md shadow-brutal-sm rotate-[-3deg]">
           <Star size={14} fill="currentColor" />
@@ -80,7 +80,7 @@ const ProjectCard = ({ project, index = 0 }) => {
         </div>
       )}
 
-      {/* Status Badge — chip-brutal */}
+      {/* Status Badge - chip-brutal */}
       <div
         className={`absolute top-3 right-3 z-20 px-3 py-1 rounded-md text-xs font-bold font-mono border-2 ${getStatusColor(
           status
@@ -107,7 +107,7 @@ const ProjectCard = ({ project, index = 0 }) => {
           onLoad={handleImageLoad}
         />
 
-        {/* Overlay — simple semi-transparent black on hover, NO gradient */}
+        {/* Overlay - simple semi-transparent black on hover, NO gradient */}
         <div
           className={`absolute inset-0 bg-brutal-black transition-all duration-300 ${
             isHovered ? "opacity-50" : "opacity-0"
@@ -183,7 +183,7 @@ const ProjectCard = ({ project, index = 0 }) => {
           {description}
         </p>
 
-        {/* Technologies — chip-brutal */}
+        {/* Technologies - chip-brutal */}
         <div className="flex flex-wrap gap-2 mb-4">
           {(showAllTech ? technologies : technologies.slice(0, 4)).map(
             (tech, techIndex) => (
