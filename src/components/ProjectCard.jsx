@@ -22,9 +22,10 @@ const ProjectCard = ({ project, index = 0 }) => {
     image = "/api/placeholder/400/250",
     technologies = [],
     liveUrl = "#",
+    liveLabel = "Live Demo",
     githubUrl = "#",
     category = "Web Development",
-    date = "2024",
+    date = null,
     status = "Completed",
     featured = false,
     stats = {
@@ -128,20 +129,22 @@ const ProjectCard = ({ project, index = 0 }) => {
               onClick={(e) => e.stopPropagation()}
             >
               <ExternalLink size={16} />
-              <span>Live Demo</span>
+              <span>{liveLabel}</span>
             </a>
           )}
 
-          <a
-            href={githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-white text-brutal-black px-4 py-2 rounded-md border-3 border-brutal-black shadow-brutal-sm font-bold font-mono text-sm hover:-translate-y-[2px] hover:shadow-brutal transition-all duration-200"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Github size={16} />
-            <span>Code</span>
-          </a>
+          {githubUrl && (
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 bg-white text-brutal-black px-4 py-2 rounded-md border-3 border-brutal-black shadow-brutal-sm font-bold font-mono text-sm hover:-translate-y-[2px] hover:shadow-brutal transition-all duration-200"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Github size={16} />
+              <span>Code</span>
+            </a>
+          )}
         </div>
       </div>
 
@@ -153,10 +156,12 @@ const ProjectCard = ({ project, index = 0 }) => {
             <Tag size={14} className="text-brutal-pink" />
             <span className="font-bold">{category}</span>
           </div>
-          <div className="flex items-center gap-1 text-brutal-black dark:text-dark-text font-mono text-sm opacity-70">
-            <Calendar size={14} />
-            <span>{date}</span>
-          </div>
+          {date && (
+            <div className="flex items-center gap-1 text-brutal-black dark:text-dark-text font-mono text-sm opacity-70">
+              <Calendar size={14} />
+              <span>{date}</span>
+            </div>
+          )}
         </div>
 
         {/* Title with hover emoji */}

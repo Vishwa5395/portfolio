@@ -19,36 +19,38 @@ const Projects = () => {
   const [filteredProjects, setFilteredProjects] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Sample projects data
+  // Projects data (synced with latest resume)
   const projects = [
     {
       id: 1,
-      title: "AI-Powered Behavioral Anomaly Detection Service — SOC",
+      title: "DTN Mesh Relay: Off-Grid P2P Messaging",
       description:
-        "Engineered SOC, an enterprise-grade behavioral anomaly detection platform combining unsupervised Autoencoder & Isolation Forest baselining, Haversine geo-velocity tracking, Kafka-partitioned streaming, NetworkX temporal threat-graph modeling (PageRank), and automated Kolmogorov–Smirnov drift recalibration — achieving 98.4% precision, 97.2% recall, and 0.991 AUC-ROC on a real-time React SOC dashboard.",
-      image: "https://i.postimg.cc/7YXNbHyR/Language-detection.png",
+        "Independently researched, designed, and built DiMaxProp, a DTN routing algorithm using link quality, distance metrics, and adaptive forwarding informed by PRoPHET and MaxProp. Co-developed a Store-Carry-Forward Android messenger over BLE, Wi-Fi Direct, and custom ESP32 LoRa hubs with Epidemic and Double Q-Learning routing.",
+      image: "https://i.postimg.cc/pTGmCRFr/compressio-toolkit.png",
       technologies: [
-        "Python",
-        "Scikit-Learn",
-        "SciPy",
-        "NetworkX",
-        "Kafka Streaming",
-        "React.js",
-        "Autoencoders",
-        "Isolation Forest"
+        "Kotlin",
+        "C++",
+        "ESP32",
+        "Android SDK",
+        "Jetpack Compose",
+        "DTN Routing",
+        "BLE",
+        "Wi-Fi Direct",
+        "LoRa"
       ],
-      category: "machine-learning",
-      githubUrl: "https://github.com/Vishwa5395",
-      liveUrl: null,
+      category: "mobile-iot",
+      githubUrl: null,
+      liveUrl: "https://play.google.com/store/apps/details?id=com.dtn.mesh",
+      liveLabel: "Google Play",
       status: "completed",
       featured: true,
-      date: "2025",
+      date: null,
     },
     {
       id: 2,
-      title: "SwiftMediLink (Smart India Hackathon)",
+      title: "SwiftMediLink",
       description:
-        "Co-built a centralized FHIR-compliant medical database improving reliability and availability of patient/doctor records at scale. Designed and optimized backend REST services and API architecture as part of a cross-functional hackathon team.",
+        "Co-built a centralized, FHIR-compliant medical database for reliable access to patient and doctor records. Designed and optimized backend REST services and API architecture within a cross-functional team.",
       image: "https://i.postimg.cc/6pdnRMdP/faculty-ranker.png",
       technologies: [
         "React.js",
@@ -60,40 +62,46 @@ const Projects = () => {
       ],
       category: "full-stack",
       githubUrl: "https://github.com/hmm183/SIH",
-      liveUrl: "https://swiftmedilink.vercel.app",
+      liveUrl: "https://swiftmedilink.vercel.app/",
       status: "completed",
       featured: true,
       date: "2024",
     },
     {
       id: 3,
-      title: "Free Active OTP Sender System (AuthForge)",
+      title: "Kharcha-Suraksha: Fraud Analytics",
       description:
-        "Built a secure Spring Boot microservice for One-Time Password (OTP) generation and authentication, with scalable REST APIs handling high-frequency concurrent requests at low latency.",
+        "Processed 1.85M transactions with leakage-safe behavioural features (rolling history, spending deviation, velocity, Haversine distance). Built a calibrated HistGradientBoosting ensemble reaching 0.9618 PR-AUC, 92.9% precision, and 89.1% recall on holdout data, with unseen-entity generalisation, explainable risk factors, and an analyst dashboard.",
+      image: "https://i.postimg.cc/7YXNbHyR/Language-detection.png",
+      technologies: [
+        "Python",
+        "Scikit-learn",
+        "HistGradientBoosting",
+        "Feature Engineering",
+        "Probability Calibration",
+        "Explainability"
+      ],
+      category: "machine-learning",
+      githubUrl: "https://github.com/Vishwa5395/Kharcha-Suraksha",
+      liveUrl: null,
+      status: "completed",
+      featured: true,
+      date: null,
+    },
+    {
+      id: 4,
+      title: "Free Active OTP Sender",
+      description:
+        "Built a secure OTP generation and authentication microservice with REST APIs designed for concurrent requests.",
       image: "https://i.postimg.cc/pTGmCRFr/compressio-toolkit.png",
       technologies: [
         "Java",
         "Spring Boot",
         "REST APIs",
-        "Jakarta Mail",
-        "Oracle Cloud (OCI)"
+        "Microservices"
       ],
       category: "backend",
       githubUrl: "https://github.com/Vishwa5395/AuthForge",
-      liveUrl: "http://68.233.102.138:8080",
-      status: "completed",
-      featured: false,
-      date: "2025",
-    },
-    {
-      id: 4,
-      title: "Weather Prediction Model",
-      description:
-        "Developed and deployed an ML regression model trained on NASA open-source regional climate data for India using a Ridge-regression approach.",
-      image: "https://i.postimg.cc/3wLxmhrr/weather-prediction.png",
-      technologies: ["Python", "Flask", "Scikit-Learn", "Ridge Regression"],
-      category: "machine-learning",
-      githubUrl: "https://github.com/Vishwa5395/weather_deploy",
       liveUrl: null,
       status: "completed",
       featured: false,
@@ -101,13 +109,13 @@ const Projects = () => {
     },
     {
       id: 5,
-      title: "Hot ReloadEngine",
+      title: "Hot Reload Engine",
       description:
-        "CLI tool built in GoLang for build and restart automation during local development, watching file changes and providing zero-latency reloads.",
+        "Built a CLI that watches directories recursively and debounces changes to automate rebuild and restart.",
       image: "https://i.postimg.cc/pTGmCRFr/compressio-toolkit.png",
-      technologies: ["GoLang", "CLI", "Build Automation", "File Watcher"],
+      technologies: ["Go", "CLI", "File Watcher", "Build Automation"],
       category: "backend",
-      githubUrl: "https://github.com/Vishwa5395",
+      githubUrl: "https://github.com/Vishwa5395/hotreload/tree/main",
       liveUrl: null,
       status: "completed",
       featured: false,
@@ -115,9 +123,9 @@ const Projects = () => {
     },
     {
       id: 6,
-      title: "Web Crawler",
+      title: "Web Crawler Dashboard",
       description:
-        "React/Node/MongoDB site indexer built to extract content and metadata from web pages for fast search and data retrieval.",
+        "Built a recursive site crawler with link statistics, crawl history, and downloadable PDF reports.",
       image: "https://i.postimg.cc/wxmfSvwh/web-crawler.png",
       technologies: ["React", "Node.js", "MongoDB", "Express.js"],
       category: "full-stack",
@@ -131,25 +139,39 @@ const Projects = () => {
       id: 7,
       title: "Faculty Ranker",
       description:
-        "Faculty Ranker is a secure college-exclusive platform where students can rate faculty, view rankings, and add new entries with low-latency Regex matching.",
+        "Built a faculty search and ranking app with low-latency regex matching.",
       image: "https://i.postimg.cc/6pdnRMdP/faculty-ranker.png",
       technologies: [
         "React",
-        "Express.js",
         "Node.js",
+        "Express.js",
         "MongoDB",
         "JWT Auth",
         "Regex Matching"
       ],
       category: "full-stack",
       githubUrl: "https://github.com/Vishwa5395/faculty_ranker",
-      liveUrl: "https://new-faculty-ranker.vercel.app",
+      liveUrl: "https://vitap-faculty-ranker.vercel.app/",
       status: "completed",
       featured: false,
       date: "2025",
     },
     {
       id: 8,
+      title: "Weather Prediction Model",
+      description:
+        "Developed and deployed an ML regression model trained on NASA open-source regional climate data for India using a Ridge-regression approach.",
+      image: "https://i.postimg.cc/3wLxmhrr/weather-prediction.png",
+      technologies: ["Python", "Flask", "Scikit-learn", "Ridge Regression"],
+      category: "machine-learning",
+      githubUrl: "https://github.com/Vishwa5395/weather_deploy",
+      liveUrl: null,
+      status: "completed",
+      featured: false,
+      date: "2025",
+    },
+    {
+      id: 9,
       title: "Compression Toolkit",
       description:
         "Built a web-based Compression Toolkit to visualize and apply popular data compression algorithms like Huffman and Run-Length encoding.",
@@ -163,14 +185,14 @@ const Projects = () => {
       date: "2025",
     },
     {
-      id: 9,
+      id: 10,
       title: "Language Detection",
       description:
         "Multilingual NLP language detection model classifying input text across 22 languages using TF-IDF vectorization and Naive-Bayes.",
       image: "https://i.postimg.cc/7YXNbHyR/Language-detection.png",
       technologies: [
         "Python",
-        "Scikit-Learn",
+        "Scikit-learn",
         "Naive-Bayes",
         "TF-IDF Vectorizer"
       ],
@@ -204,6 +226,11 @@ const Projects = () => {
       id: "machine-learning",
       name: "ML/AI",
       count: projects.filter((p) => p.category === "machine-learning").length,
+    },
+    {
+      id: "mobile-iot",
+      name: "Mobile / IoT",
+      count: projects.filter((p) => p.category === "mobile-iot").length,
     },
   ];
 
@@ -246,7 +273,6 @@ const Projects = () => {
     total: projects.length,
     completed: projects.filter((p) => p.status === "completed").length,
     inProgress: projects.filter((p) => p.status === "in-progress").length,
-    totalStars: projects.reduce((sum, p) => sum + p.stars, 0),
   };
 
   return (

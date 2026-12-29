@@ -7,16 +7,16 @@ const Hero = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   const roles = [
-    "AI/ML Full-Stack Engineer",
-    "Microservices Developer",
-    "Python & Java Engineer",
-    "React & Node.js Developer",
+    "Distributed Systems & ML",
+    "Full-Stack Engineer",
+    "DTN & Mesh Networking",
+    "Python, Java & Go Dev",
     "Problem Solver"
   ];
 
   const stats = [
-    { label: "Projects", value: "5+", icon: <Code size={24} />, color: "bg-brutal-lime", textColor: "text-brutal-black" },
-    { label: "Technologies", value: "15+", icon: <Zap size={24} />, color: "bg-brutal-pink", textColor: "text-white" },
+    { label: "Projects", value: "10+", icon: <Code size={24} />, color: "bg-brutal-lime", textColor: "text-brutal-black" },
+    { label: "Technologies", value: "25+", icon: <Zap size={24} />, color: "bg-brutal-pink", textColor: "text-white" },
   ];
 
   useEffect(() => {
@@ -118,7 +118,7 @@ const Hero = () => {
               Open to Work ✦
             </div>
             <p className="text-base sm:text-lg text-brutal-black dark:text-dark-text leading-relaxed font-grotesk max-w-xl mb-4 pr-0 sm:pr-20">
-              AI/ML-driven Full-Stack Software Engineer building production-grade machine learning systems, RESTful microservices, and scalable cloud-native applications.
+              Computer Science undergraduate (CGPA 9.03, class of 2027) building distributed, machine learning, and full-stack systems — creator of DiMaxProp and a 0.96 PR-AUC fraud detection pipeline.
             </p>
             <div className="flex items-center gap-2 text-brutal-black dark:text-dark-text font-mono text-sm">
               <MapPin size={16} className="text-brutal-pink flex-shrink-0" />

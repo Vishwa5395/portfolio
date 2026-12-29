@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, MapPin, Award, Code, Database, Globe, Server, Shield, Cpu, Terminal, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Calendar, MapPin, Award, Code, Database, Globe, Server, Shield, Cpu, Terminal, Sparkles, CheckCircle2, ExternalLink } from 'lucide-react';
 
 const Experience = () => {
   const [activeTab, setActiveTab] = useState('about');
@@ -7,34 +7,33 @@ const Experience = () => {
 
   const skillCategories = [
     {
-      title: 'Programming Languages',
+      title: 'Languages',
       icon: '💻',
       skills: [
         { name: 'Python', icon: '🐍', bg: 'hover:bg-brutal-lime hover:text-brutal-black' },
         { name: 'Java', icon: '☕', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
+        { name: 'Kotlin', icon: '📱', bg: 'hover:bg-brutal-purple hover:text-white' },
         { name: 'C++', icon: '⚡', bg: 'hover:bg-brutal-blue hover:text-white' },
         { name: 'C', icon: '🔧', bg: 'hover:bg-brutal-pink hover:text-white' },
         { name: 'JavaScript', icon: '📜', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
-        { name: 'GoLang', icon: '🐹', bg: 'hover:bg-brutal-mint hover:text-brutal-black' },
+        { name: 'Go', icon: '🐹', bg: 'hover:bg-brutal-mint hover:text-brutal-black' },
       ]
     },
     {
-      title: 'AI & Machine Learning',
+      title: 'ML & Data',
       icon: '🤖',
       skills: [
-        { name: 'Machine Learning', icon: '🧠', bg: 'hover:bg-brutal-purple hover:text-white' },
-        { name: 'Deep Learning (Autoencoders)', icon: '🔮', bg: 'hover:bg-brutal-pink hover:text-white' },
         { name: 'Scikit-learn', icon: '📊', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
-        { name: 'SciPy & NumPy', icon: '🔢', bg: 'hover:bg-brutal-blue hover:text-white' },
-        { name: 'NetworkX (Graph Modeling)', icon: '🕸️', bg: 'hover:bg-brutal-lime hover:text-brutal-black' },
-        { name: 'Ridge Regression', icon: '📈', bg: 'hover:bg-brutal-mint hover:text-brutal-black' },
-        { name: 'Isolation Forest', icon: '🌲', bg: 'hover:bg-brutal-purple hover:text-white' },
-        { name: 'Statistical Drift (KS-Test)', icon: '📉', bg: 'hover:bg-brutal-pink hover:text-white' },
-        { name: 'Kafka Streaming', icon: '🚀', bg: 'hover:bg-brutal-lime hover:text-brutal-black' },
+        { name: 'NumPy', icon: '🔢', bg: 'hover:bg-brutal-blue hover:text-white' },
+        { name: 'SciPy', icon: '📐', bg: 'hover:bg-brutal-mint hover:text-brutal-black' },
+        { name: 'Feature Engineering', icon: '⚙️', bg: 'hover:bg-brutal-lime hover:text-brutal-black' },
+        { name: 'Ensembles', icon: '🌲', bg: 'hover:bg-brutal-purple hover:text-white' },
+        { name: 'Probability Calibration', icon: '📈', bg: 'hover:bg-brutal-pink hover:text-white' },
+        { name: 'Explainability', icon: '🔍', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
       ]
     },
     {
-      title: 'Web & Backend Development',
+      title: 'Web & Backend',
       icon: '🌐',
       skills: [
         { name: 'React.js', icon: '⚛️', bg: 'hover:bg-brutal-blue hover:text-white' },
@@ -42,45 +41,50 @@ const Experience = () => {
         { name: 'Express.js', icon: '🚂', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
         { name: 'Spring Boot', icon: '🍃', bg: 'hover:bg-brutal-mint hover:text-brutal-black' },
         { name: 'Flask', icon: '🧪', bg: 'hover:bg-brutal-purple hover:text-white' },
-        { name: 'RESTful APIs', icon: '🔗', bg: 'hover:bg-brutal-pink hover:text-white' },
+        { name: 'REST APIs', icon: '🔗', bg: 'hover:bg-brutal-pink hover:text-white' },
         { name: 'Microservices', icon: '🧩', bg: 'hover:bg-brutal-blue hover:text-white' },
-        { name: 'JSON handling', icon: '📋', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
       ]
     },
     {
-      title: 'Databases',
+      title: 'Mobile, Networks & Embedded',
+      icon: '📡',
+      skills: [
+        { name: 'Android SDK', icon: '🤖', bg: 'hover:bg-brutal-lime hover:text-brutal-black' },
+        { name: 'Jetpack Compose', icon: '🎨', bg: 'hover:bg-brutal-blue hover:text-white' },
+        { name: 'DTN Routing', icon: '🕸️', bg: 'hover:bg-brutal-purple hover:text-white' },
+        { name: 'BLE', icon: '📶', bg: 'hover:bg-brutal-mint hover:text-brutal-black' },
+        { name: 'Wi-Fi Direct', icon: '📲', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
+        { name: 'LoRa', icon: '📻', bg: 'hover:bg-brutal-pink hover:text-white' },
+        { name: 'ESP32', icon: '🔌', bg: 'hover:bg-brutal-blue hover:text-white' },
+        { name: 'MQTT', icon: '💬', bg: 'hover:bg-brutal-lime hover:text-brutal-black' },
+        { name: 'WebRTC', icon: '🎙️', bg: 'hover:bg-brutal-purple hover:text-white' },
+      ]
+    },
+    {
+      title: 'Databases & Tools',
       icon: '🗄️',
       skills: [
         { name: 'MySQL', icon: '🐬', bg: 'hover:bg-brutal-blue hover:text-white' },
         { name: 'MongoDB', icon: '🍃', bg: 'hover:bg-brutal-lime hover:text-brutal-black' },
-        { name: 'Microsoft SQL Server', icon: '🏢', bg: 'hover:bg-brutal-pink hover:text-white' },
-        { name: 'RDBMS Architecture', icon: '📐', bg: 'hover:bg-brutal-mint hover:text-brutal-black' },
-      ]
-    },
-    {
-      title: 'Cloud & DevOps',
-      icon: '☁️',
-      skills: [
-        { name: 'Git & GitHub', icon: '🐙', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
+        { name: 'SQL Server', icon: '🏢', bg: 'hover:bg-brutal-pink hover:text-white' },
+        { name: 'Room', icon: '📦', bg: 'hover:bg-brutal-mint hover:text-brutal-black' },
+        { name: 'Git', icon: '🐙', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
         { name: 'Docker', icon: '🐳', bg: 'hover:bg-brutal-blue hover:text-white' },
-        { name: 'Google Cloud Platform', icon: '☁️', bg: 'hover:bg-brutal-pink hover:text-white' },
+        { name: 'Google Cloud', icon: '☁️', bg: 'hover:bg-brutal-pink hover:text-white' },
         { name: 'Firebase', icon: '🔥', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
-        { name: 'Render / Vercel', icon: '▲', bg: 'hover:bg-brutal-lime hover:text-brutal-black' },
-        { name: 'CI-style Pipelines', icon: '⚙️', bg: 'hover:bg-brutal-purple hover:text-white' },
+        { name: 'Cloudflare Workers', icon: '⚡', bg: 'hover:bg-brutal-lime hover:text-brutal-black' },
       ]
     },
     {
-      title: 'Security, Auth & Core CS',
+      title: 'Core CS & Security',
       icon: '🛡️',
       skills: [
-        { name: 'JWT', icon: '🔑', bg: 'hover:bg-brutal-pink hover:text-white' },
-        { name: 'Bcrypt.js', icon: '🔒', bg: 'hover:bg-brutal-mint hover:text-brutal-black' },
-        { name: 'OAuth (Google Auth)', icon: '🛡️', bg: 'hover:bg-brutal-blue hover:text-white' },
         { name: 'Data Structures & Algorithms', icon: '📐', bg: 'hover:bg-brutal-lime hover:text-brutal-black' },
         { name: 'OOP', icon: '🧱', bg: 'hover:bg-brutal-yellow hover:text-brutal-black' },
         { name: 'DBMS', icon: '💾', bg: 'hover:bg-brutal-purple hover:text-white' },
-        { name: 'UI/UX Design', icon: '🎨', bg: 'hover:bg-brutal-pink hover:text-white' },
-        { name: 'Agile Teamwork', icon: '🤝', bg: 'hover:bg-brutal-mint hover:text-brutal-black' },
+        { name: 'JWT', icon: '🔑', bg: 'hover:bg-brutal-pink hover:text-white' },
+        { name: 'OAuth', icon: '🛡️', bg: 'hover:bg-brutal-blue hover:text-white' },
+        { name: 'Bcrypt', icon: '🔒', bg: 'hover:bg-brutal-mint hover:text-brutal-black' },
       ]
     }
   ];
@@ -92,65 +96,79 @@ const Experience = () => {
       location: 'Remote',
       duration: 'Jun 2025 – Aug 2025',
       type: 'Remote Internship',
-      description: 'Built and shipped production-grade full-stack features using React.js, Node.js, and Express, integrating RESTful APIs with MySQL/MongoDB for production use.',
+      description: 'Built and shipped production features with React.js, Node.js and Express, integrating REST APIs with MySQL and MongoDB.',
       achievements: [
-        'Built and shipped full-stack features using React.js, Node.js, and Express',
-        'Integrated secure RESTful APIs with MySQL and MongoDB databases for production use',
-        'Optimized client-server data flow and microservice architecture responsiveness',
+        'Built and shipped production features with React.js, Node.js, and Express',
+        'Integrated REST APIs with MySQL and MongoDB databases',
       ],
-      technologies: ['React.js', 'Node.js', 'Express.js', 'RESTful APIs', 'MySQL', 'MongoDB']
+      technologies: ['React.js', 'Node.js', 'Express.js', 'REST APIs', 'MySQL', 'MongoDB']
     },
     {
-      title: 'Winter Internship — Space Technology',
+      title: 'Winter Intern',
       company: 'India Space Labs, ISRO',
       location: 'Remote',
       duration: 'Dec 2024 – Jan 2025',
-      type: 'Winter Internship Training',
-      description: 'Completed a certified space-technology research program, applying data analysis and Python to real-world aerospace datasets.',
+      type: 'Winter Internship',
+      description: 'Completed a certified space technology research program, applying Python data analysis to aerospace datasets.',
       achievements: [
-        'Completed a certified space-technology research program analyzing real-world aerospace datasets',
-        'Applied Python data analysis pipelines to space telemetry and satellite positioning data',
-        'Gained hands-on training in Drone Technology (Air Taxi), CanSat & CubeSat (Student Satellite), and Space Entrepreneurship',
+        'Completed a certified space technology research program',
+        'Applied Python data analysis to aerospace datasets',
       ],
-      technologies: ['Python', 'Data Analysis', 'Aerospace Datasets', 'Drone Tech', 'Space Systems']
+      technologies: ['Python', 'Data Analysis', 'Aerospace Datasets']
     }
   ];
 
   const education = [
     {
-      degree: 'B.Tech in Computer Science Engineering',
+      degree: 'B.Tech, Computer Science Engineering',
       institution: 'Vellore Institute of Technology (VIT-AP)',
       location: 'Andhra Pradesh, India',
       duration: '2023 – 2027',
-      grade: 'CGPA: 8.99 | 2027',
-      description: 'Specialized in AI/ML systems, cloud microservices, and DSA fundamentals. Active member of Google Developer Group (GDG) OnCampus and CSI chapter.'
+      grade: 'CGPA: 9.03 | 2027',
+      description: 'Building distributed, machine learning, and full-stack systems. Active in Google Developer Group OnCampus (cloud projects and tech events) and CSI Club Chapter.'
+    }
+  ];
+
+  const patents = [
+    {
+      title: 'Swift Medi Link: System and Method for Real-Time Healthcare',
+      role: 'Co-Inventor',
+      office: 'Govt. of India Patent Office',
+      date: 'Published Jan 2026',
+      description: 'Designed a drift-aware, TinyML-based continual learning architecture using Elastic Weight Consolidation (EWC) for real-time IoT health monitoring.',
     }
   ];
 
   const achievements = [
     {
-      title: 'Winner: Best Local Impact Award',
+      title: 'Winner, Best Local Impact Award',
       event: 'NASA Space Apps Challenge 2024',
       badge: '🏆 Winner',
       color: 'bg-brutal-lime text-brutal-black'
     },
     {
       title: 'Runner-Up',
-      event: 'MathClub Hackathon, VIT-AP University',
+      event: 'MathClub Hackathon, VIT-AP',
       badge: '🥈 Runner-Up',
       color: 'bg-brutal-pink text-white'
     },
     {
       title: 'Selected for Round 1',
-      event: 'Smart India Hackathon (SIH)',
+      event: 'Smart India Hackathon',
       badge: '🎯 SIH Selected',
       color: 'bg-brutal-yellow text-brutal-black'
     },
     {
-      title: 'Cloud Projects & Tech Community',
-      event: 'Google Developer Group (GDG) OnCampus, VIT-AP',
+      title: 'Google Developer Group OnCampus',
+      event: 'Cloud projects and tech events',
       badge: '☁️ GDG OnCampus',
       color: 'bg-brutal-blue text-white'
+    },
+    {
+      title: 'Research Paper (Writing)',
+      event: 'Chained Exponential Functions with Recursive Functional Exponents',
+      badge: '📝 Research',
+      color: 'bg-brutal-mint text-brutal-black'
     }
   ];
 
@@ -159,31 +177,36 @@ const Experience = () => {
       name: 'Google Cloud Essentials',
       issuer: 'Google Cloud',
       date: 'Certified',
-      color: 'bg-brutal-blue text-white'
+      color: 'bg-brutal-blue text-white',
+      url: null
     },
     {
       name: 'Web Development Bootcamp',
-      issuer: 'Udemy / Online',
+      issuer: 'Certified Course',
       date: 'Certified',
-      color: 'bg-brutal-lime text-brutal-black'
+      color: 'bg-brutal-lime text-brutal-black',
+      url: null
     },
     {
       name: 'MATLAB (Basics, Simulink, Stateflow)',
       issuer: 'MathWorks',
       date: 'Certified',
-      color: 'bg-brutal-pink text-white'
+      color: 'bg-brutal-pink text-white',
+      url: null
     },
     {
-      name: 'CSI Club Chapter Completion',
+      name: 'CSI Club Chapter',
       issuer: 'Computer Society of India (CSI)',
-      date: 'Certified',
-      color: 'bg-brutal-yellow text-brutal-black'
+      date: 'Certificate',
+      color: 'bg-brutal-yellow text-brutal-black',
+      url: 'https://drive.google.com/file/d/1lJLk0XN7Gl4EazLhyiJm1gsiIV4bKaif/view'
     },
     {
-      name: 'Cloud-Computing Certificate',
-      issuer: 'BlackBucks / NPTEL',
-      date: 'Certified',
-      color: 'bg-brutal-mint text-brutal-black'
+      name: 'Cloud Computing',
+      issuer: 'Certified',
+      date: 'Certificate',
+      color: 'bg-brutal-mint text-brutal-black',
+      url: 'https://drive.google.com/file/d/1lJLk0XN7Gl4EazLhyiJm1gsiIV4bKaif/view'
     }
   ];
 
@@ -229,7 +252,7 @@ const Experience = () => {
             </span>
           </h2>
           <p className="text-xl text-brutal-black/70 dark:text-dark-text/70 max-w-3xl mx-auto font-grotesk">
-            AI/ML-driven Full-Stack Software Engineer with hands-on experience building production-grade ML systems, RESTful microservices, and scalable cloud applications.
+            Computer Science undergraduate (CGPA 9.03, class of 2027) building distributed, machine learning, and full-stack systems. Full-stack internship experience &amp; NASA Space Apps 2024 award winner.
           </p>
         </div>
 
@@ -267,24 +290,24 @@ const Experience = () => {
               <div className="space-y-6">
                 <div className="bg-white dark:bg-dark-card border-3 border-brutal-black dark:border-dark-border rounded-md p-6 shadow-brutal dark:shadow-brutal-dark">
                   <h3 className="text-2xl md:text-3xl font-grotesk font-black text-brutal-black dark:text-dark-text mb-4">
-                    AI/ML-Driven{' '}
+                    Distributed, ML &amp;{' '}
                     <span className="relative inline-block">
-                      <span className="relative z-10">Full-Stack Engineer</span>
+                      <span className="relative z-10">Full-Stack Systems</span>
                       <span className="absolute bottom-0 left-0 w-full h-3 bg-brutal-lime -z-0"></span>
                     </span>
                   </h3>
                   <p className="text-brutal-black dark:text-dark-text text-base sm:text-lg leading-relaxed font-grotesk">
-                    Building production-grade machine learning systems, RESTful microservices, and scalable cloud-native applications in Python, Java, and JavaScript.
+                    Computer Science undergraduate (CGPA 9.03, class of 2027) building distributed, machine learning, and full-stack systems across Python, Java, Kotlin, C++, C, JavaScript, and Go.
                   </p>
                 </div>
 
                 <div className="bg-white dark:bg-dark-card border-3 border-brutal-black dark:border-dark-border rounded-md p-6 shadow-brutal-sm dark:shadow-brutal-dark-sm">
                   <div className="space-y-4 text-brutal-black dark:text-dark-text text-base leading-relaxed font-grotesk">
                     <p>
-                      Skilled in unsupervised ML pipelines, real-time data streaming (Kafka), and secure backend APIs, with measurable results in national-level hackathons like SIH and NASA Space Apps.
+                      Designed DiMaxProp, a custom DTN routing algorithm for an off-grid Android mesh messenger over BLE, Wi-Fi Direct, and ESP32 LoRa hubs, and built Kharcha-Suraksha — a fraud detection pipeline reaching 0.9618 PR-AUC on 1.85M transactions.
                     </p>
                     <p>
-                      Bringing strong Data Structures & Algorithms fundamentals, OOP principles, and end-to-end engineering ownership to complex software products.
+                      Co-inventor of a published Govt. of India healthcare patent (Jan 2026) using drift-aware TinyML continual learning (EWC). Full-stack internship experience at NETEFIE, ISRO winter research training, and NASA Space Apps 2024 Best Local Impact Award winner.
                     </p>
                   </div>
                 </div>
@@ -321,12 +344,13 @@ const Experience = () => {
                     <div className="font-mono text-sm space-y-2">
                       <div className="text-brutal-lime">class Engineer:</div>
                       <div className="text-white ml-4">name = <span className="text-brutal-yellow">"Vishwanath Tiwari"</span></div>
-                      <div className="text-white ml-4">role = <span className="text-brutal-yellow">"Full-Stack & AI/ML Software Engineer"</span></div>
-                      <div className="text-white ml-4">education = <span className="text-brutal-yellow">"VIT-AP (CGPA: 8.91)"</span></div>
-                      <div className="text-white ml-4">core = [<span className="text-brutal-yellow">"Python"</span>, <span className="text-brutal-yellow">"Java"</span>, <span className="text-brutal-yellow">"React"</span>, <span className="text-brutal-yellow">"Node"</span>, <span className="text-brutal-yellow">"ML/Kafka"</span>]</div>
+                      <div className="text-white ml-4">role = <span className="text-brutal-yellow">"Distributed, ML &amp; Full-Stack Engineer"</span></div>
+                      <div className="text-white ml-4">education = <span className="text-brutal-yellow">"VIT-AP (CGPA: 9.03 | 2027)"</span></div>
+                      <div className="text-white ml-4">core = [<span className="text-brutal-yellow">"Python"</span>, <span className="text-brutal-yellow">"Java"</span>, <span className="text-brutal-yellow">"Kotlin"</span>, <span className="text-brutal-yellow">"Go"</span>, <span className="text-brutal-yellow">"React"</span>]</div>
+                      <div className="text-white ml-4">highlights = [<span className="text-brutal-yellow">"DiMaxProp"</span>, <span className="text-brutal-yellow">"0.9618 PR-AUC"</span>, <span className="text-brutal-yellow">"Patent 2026"</span>]</div>
                       <div className="text-white ml-4">achievements = [<span className="text-brutal-yellow">"NASA Space Apps Winner"</span>, <span className="text-brutal-yellow">"SIH Round 1"</span>]</div>
                       <div className="text-brutal-lime">    def solve_problem(self, challenge):</div>
-                      <div className="text-white ml-8">return <span className="text-brutal-yellow">"Scalable & High Performance Solution"</span></div>
+                      <div className="text-white ml-8">return <span className="text-brutal-yellow">"Scalable &amp; Resilient Solution"</span></div>
                     </div>
                   </div>
                 </div>
@@ -465,10 +489,43 @@ const Experience = () => {
                 </div>
               ))}
               
+              {/* Patents Section */}
+              <div className="bg-white dark:bg-dark-card border-3 border-brutal-black dark:border-dark-border rounded-md p-8 shadow-brutal dark:shadow-brutal-dark">
+                <h3 className="text-2xl font-grotesk font-black text-brutal-black dark:text-dark-text mb-6 flex items-center gap-2">
+                  <span className="text-2xl">📜</span> Patents
+                </h3>
+                <div className="space-y-4">
+                  {patents.map((patent, index) => (
+                    <div
+                      key={index}
+                      className="bg-cream dark:bg-dark-surface border-3 border-brutal-black dark:border-dark-border rounded-md p-6 shadow-brutal-sm hover:-translate-y-1 hover:shadow-brutal transition-all duration-200"
+                    >
+                      <div className="flex flex-wrap items-center gap-2 mb-3">
+                        <span className="inline-block px-3 py-1 font-mono text-xs font-bold border-2 border-brutal-black rounded-md bg-brutal-purple text-white">
+                          {patent.role}
+                        </span>
+                        <span className="inline-block px-3 py-1 font-mono text-xs font-bold border-2 border-brutal-black rounded-md bg-brutal-lime text-brutal-black">
+                          {patent.date}
+                        </span>
+                      </div>
+                      <h4 className="font-grotesk font-black text-brutal-black dark:text-dark-text text-lg mb-1">
+                        “{patent.title}”
+                      </h4>
+                      <p className="text-brutal-black/70 dark:text-dark-text/70 font-mono text-xs mb-3">
+                        {patent.office}
+                      </p>
+                      <p className="text-brutal-black/80 dark:text-dark-text/80 font-grotesk text-sm leading-relaxed">
+                        {patent.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               {/* Achievements & Hackathons Section */}
               <div className="bg-white dark:bg-dark-card border-3 border-brutal-black dark:border-dark-border rounded-md p-8 shadow-brutal dark:shadow-brutal-dark">
                 <h3 className="text-2xl font-grotesk font-black text-brutal-black dark:text-dark-text mb-6 flex items-center gap-2">
-                  <span className="text-2xl">🥇</span> Key Achievements & Hackathons
+                  <span className="text-2xl">🥇</span> Achievements &amp; Research
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {achievements.map((item, index) => (
@@ -504,9 +561,21 @@ const Experience = () => {
                         <h4 className="font-grotesk font-bold text-brutal-black dark:text-dark-text text-sm">{cert.name}</h4>
                       </div>
                       <p className="text-brutal-black/70 dark:text-dark-text/70 font-mono text-xs mb-2">{cert.issuer}</p>
-                      <span className={`inline-block px-2.5 py-0.5 text-xs font-mono font-bold border-2 border-brutal-black rounded-md ${cert.color}`}>
-                        {cert.date}
-                      </span>
+                      {cert.url ? (
+                        <a
+                          href={cert.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-mono font-bold border-2 border-brutal-black rounded-md hover:-translate-y-0.5 transition-transform duration-200 ${cert.color}`}
+                        >
+                          <span>{cert.date}</span>
+                          <ExternalLink size={12} />
+                        </a>
+                      ) : (
+                        <span className={`inline-block px-2.5 py-0.5 text-xs font-mono font-bold border-2 border-brutal-black rounded-md ${cert.color}`}>
+                          {cert.date}
+                        </span>
+                      )}
                     </div>
                   ))}
                 </div>

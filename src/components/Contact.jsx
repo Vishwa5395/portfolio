@@ -1,16 +1,101 @@
-import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter, MessageCircle, CheckCircle, AlertCircle } from 'lucide-react';
-import emailjs from 'emailjs-com';
+import React, { useEffect, useId, useRef } from 'react';
+import { Mail, Phone, MapPin, Github, Linkedin, Twitter, Calendar, ExternalLink, Download, Clock, Globe } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+
+const CAL_ORIGIN = 'https://app.cal.com';
+const CAL_EMBED_JS = 'https://app.cal.com/embed/embed.js';
+const CAL_LINK = 'vishwanath-tiwari-gyyt8x';
+const CAL_PUBLIC_URL = `https://cal.com/${CAL_LINK}`;
+
+const loadCalScript = () => {
+  if (typeof window === 'undefined') return;
+  (function (C, A, L) {
+    let p = function (a, ar) {
+      a.q.push(ar);
+    };
+    let d = C.document;
+    C.Cal =
+      C.Cal ||
+      function () {
+        let cal = C.Cal;
+        let ar = arguments;
+        if (!cal.loaded) {
+          cal.ns = {};
+          cal.q = cal.q || [];
+          const script = d.createElement('script');
+          script.async = true;
+          script.src = A;
+          d.head.appendChild(script);
+          cal.loaded = true;
+        }
+        if (ar[0] === L) {
+          const api = function () {
+            p(api, arguments);
+          };
+          const namespace = ar[1];
+          api.q = api.q || [];
+          if (typeof namespace === 'string') {
+            cal.ns[namespace] = cal.ns[namespace] || api;
+            p(cal.ns[namespace], ar);
+            p(cal, ['initNamespace', namespace]);
+          } else {
+            p(cal, ar);
+          }
+          return;
+        }
+        p(cal, ar);
+      };
+  })(window, CAL_EMBED_JS, 'init');
+};
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState(null);
+  const { isDark } = useTheme();
+  const rawId = useId();
+  const namespace = `cal_${rawId.replace(/[^a-zA-Z0-9_]/g, '')}`;
+  const initializedRef = useRef(false);
+
+  useEffect(() => {
+    if (initializedRef.current) return;
+    initializedRef.current = true;
+
+    loadCalScript();
+    window.Cal('init', namespace, { origin: CAL_ORIGIN });
+    window.Cal.ns[namespace]('ui', {
+      theme: isDark ? 'dark' : 'light',
+      layout: 'month_view',
+      hideEventTypeDetails: false,
+    });
+  }, [namespace, isDark]);
+
+  useEffect(() => {
+    if (!initializedRef.current || !window.Cal?.ns?.[namespace]) return;
+    window.Cal.ns[namespace]('ui', {
+      theme: isDark ? 'dark' : 'light',
+      layout: 'month_view',
+      hideEventTypeDetails: false,
+    });
+  }, [isDark, namespace]);
+
+  const handleOpenBooking = () => {
+    loadCalScript();
+    if (!initializedRef.current) {
+      initializedRef.current = true;
+      window.Cal('init', namespace, { origin: CAL_ORIGIN });
+    }
+    const theme = isDark ? 'dark' : 'light';
+    window.Cal.ns[namespace]('ui', {
+      theme,
+      layout: 'month_view',
+      hideEventTypeDetails: false,
+    });
+    window.Cal.ns[namespace]('modal', {
+      calLink: CAL_LINK,
+      config: {
+        layout: 'month_view',
+        theme,
+      },
+    });
+  };
 
   const contactInfo = [
     {
@@ -60,54 +145,6 @@ const Contact = () => {
     }
   ];
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-
-    const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-    const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-    try {
-      await emailjs.send(
-        serviceID,
-        templateID,
-        {
-          name: formData.name,
-          email: formData.email,
-          subject: formData.subject,
-          message: formData.message
-        },
-        publicKey
-      );
-
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      setSubmitStatus({
-        type: 'success',
-        message: 'Message sent successfully! I\'ll get back to you soon.'
-      });
-    } catch (error) {
-      setSubmitStatus({
-        type: 'error',
-        message: 'Failed to send message. Please try again later.'
-      });
-      console.error('EmailJS Error:', error);
-    } finally {
-      setIsSubmitting(false);
-      setTimeout(() => setSubmitStatus(null), 5000);
-    }
-  };
-
-
   return (
     <section id="contact" className="py-20 bg-cream-dark dark:bg-dark-card relative overflow-hidden">
       {/* Dot Grid Background */}
@@ -126,7 +163,7 @@ const Contact = () => {
             <span className="bg-brutal-lime px-2 -rotate-1 inline-block border-3 border-brutal-black dark:border-dark-border">Together</span>
           </h2>
           <p className="text-lg text-brutal-black/70 dark:text-dark-text/70 max-w-3xl mx-auto font-mono text-sm">
-            Have a project in mind? I'd love to hear about it. Send me a message and let's discuss how we can bring your ideas to life.
+            Have a project or opportunity in mind? Pick a time slot on my calendar and let's chat about how we can bring your ideas to life.
           </p>
         </div>
 
@@ -199,112 +236,64 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Contact Form */}
-          <div className="bg-white dark:bg-dark-card rounded-md p-4 sm:p-8 border-3 border-brutal-black dark:border-dark-border shadow-brutal-lg dark:shadow-brutal-dark-lg">
-            <h3 className="text-2xl font-grotesk font-bold text-brutal-black dark:text-dark-text mb-6">
-              Send <span className="bg-brutal-pink text-white px-2 border-3 border-brutal-black inline-block -rotate-1">Message</span>
-            </h3>
-
-            {/* Status Message */}
-            {submitStatus && (
-              <div className={`mb-6 p-4 rounded-md border-3 flex items-center gap-3 font-mono text-sm ${submitStatus.type === 'success'
-                  ? 'bg-green-50 border-green-600 text-green-800'
-                  : 'bg-red-50 border-red-600 text-red-800'
-                }`}>
-                {submitStatus.type === 'success' ? <CheckCircle size={20} /> : <AlertCircle size={20} />}
-                <span className="font-bold">{submitStatus.message}</span>
+          {/* Cal.com Popup Booking Card */}
+          <div className="bg-white dark:bg-dark-card rounded-md p-6 sm:p-8 border-3 border-brutal-black dark:border-dark-border shadow-brutal-lg dark:shadow-brutal-dark-lg flex flex-col justify-between gap-6">
+            <div>
+              <div className="flex items-center justify-between gap-3 mb-6">
+                <h3 className="text-2xl font-grotesk font-bold text-brutal-black dark:text-dark-text">
+                  Book a <span className="bg-brutal-pink text-white px-2 border-3 border-brutal-black inline-block -rotate-1">Call</span>
+                </h3>
+                <span className="bg-brutal-lime text-brutal-black border-3 border-brutal-black rounded-md px-3 py-1 font-mono text-xs font-bold rotate-2 shadow-brutal-sm">
+                  CAL.COM
+                </span>
               </div>
-            )}
 
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid md:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="name" className="block text-brutal-black dark:text-dark-text font-grotesk font-bold mb-2 text-sm uppercase tracking-wider">
-                    Your Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    required
-                    className="input-brutal w-full"
-                    placeholder="Enter your name"
-                  />
+              <div className="bg-cream dark:bg-dark-surface border-3 border-brutal-black dark:border-dark-border rounded-md p-6 shadow-brutal-sm mb-6">
+                <div className="w-14 h-14 bg-brutal-yellow border-3 border-brutal-black rounded-md shadow-brutal-sm flex items-center justify-center mb-4">
+                  <Calendar size={28} className="text-brutal-black" />
                 </div>
+                <h4 className="text-xl font-grotesk font-black text-brutal-black dark:text-dark-text mb-2">
+                  Schedule a 1-on-1 Chat
+                </h4>
+                <p className="text-brutal-black/75 dark:text-dark-text/75 font-grotesk text-base leading-relaxed">
+                  Want to talk about a project, internship opportunity, or collaboration? Open the scheduler to grab a time slot that works for you.
+                </p>
+              </div>
 
-                <div>
-                  <label htmlFor="email" className="block text-brutal-black dark:text-dark-text font-grotesk font-bold mb-2 text-sm uppercase tracking-wider">
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    required
-                    className="input-brutal w-full"
-                    placeholder="Enter your email"
-                  />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                <div className="flex items-center gap-3 p-3 bg-brutal-mint border-3 border-brutal-black rounded-md shadow-brutal-sm">
+                  <Clock size={18} className="text-brutal-black flex-shrink-0" />
+                  <span className="font-mono text-xs font-bold text-brutal-black uppercase">Instant Booking</span>
+                </div>
+                <div className="flex items-center gap-3 p-3 bg-brutal-yellow border-3 border-brutal-black rounded-md shadow-brutal-sm">
+                  <Globe size={18} className="text-brutal-black flex-shrink-0" />
+                  <span className="font-mono text-xs font-bold text-brutal-black uppercase">Auto Timezone</span>
                 </div>
               </div>
+            </div>
 
-              <div>
-                <label htmlFor="subject" className="block text-brutal-black dark:text-dark-text font-grotesk font-bold mb-2 text-sm uppercase tracking-wider">
-                  Subject *
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleInputChange}
-                  required
-                  className="input-brutal w-full"
-                  placeholder="What's this about?"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-brutal-black dark:text-dark-text font-grotesk font-bold mb-2 text-sm uppercase tracking-wider">
-                  Message *
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  required
-                  rows={6}
-                  className="input-brutal w-full resize-none"
-                  placeholder="Tell me about your project..."
-                />
-              </div>
-
+            <div className="space-y-3">
               <button
-                type="submit"
-                disabled={isSubmitting}
-                className="btn-brutal-pink w-full flex items-center justify-center gap-3 py-4 text-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-x-0 disabled:hover:translate-y-0"
+                type="button"
+                onClick={handleOpenBooking}
+                className="btn-brutal-pink w-full flex items-center justify-center gap-3 py-4 text-lg"
               >
-                {isSubmitting ? (
-                  <>
-                    <div className="w-5 h-5 border-3 border-white/30 border-t-white rounded-full animate-spin"></div>
-                    <span className="font-grotesk font-bold">Sending...</span>
-                  </>
-                ) : (
-                  <>
-                    <Send size={20} />
-                    <span className="font-grotesk font-bold">Send Message</span>
-                  </>
-                )}
+                <Calendar size={22} />
+                <span className="font-grotesk font-bold">Book a Call</span>
               </button>
-            </form>
 
-            <div className="mt-4 text-center">
-              <p className="font-mono text-xs text-brutal-black/50 dark:text-dark-text/50 uppercase tracking-wider">
-                ⚡ I typically respond within 24 hours
+              <a
+                href={CAL_PUBLIC_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-brutal-outline w-full flex items-center justify-center gap-2 py-3 text-sm"
+              >
+                <ExternalLink size={16} />
+                <span className="font-mono font-bold">Open cal.com/{CAL_LINK}</span>
+              </a>
+
+              <p className="pt-1 text-center font-mono text-xs text-brutal-black/50 dark:text-dark-text/50 uppercase tracking-wider">
+                ⚡ Opens interactive calendar popup — instant invite
               </p>
             </div>
           </div>
@@ -334,7 +323,7 @@ const Contact = () => {
                 download
                 className="btn-brutal-outline flex items-center justify-center gap-2"
               >
-                <Send size={20} />
+                <Download size={20} />
                 <span className="font-grotesk font-bold">Download Resume</span>
               </a>
             </div>
